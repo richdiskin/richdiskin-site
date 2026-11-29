@@ -6,3 +6,6 @@ nfl-action.jpg, college-gameday.jpg, webdesign.jpg, predictive.jpg
 
 favicon.svg
   Hand-written SVG "RD" monogram (carried over from v3).
+
+fnn-share.png
+  1200x630 share card for /fnn/. Official FNN wordmark (letters and cyan bar) from the FNN stories site favicon.svg. Type in Jost and Cormorant Garamond (SIL Open Font License). Colors match /fnn/ and rich-diskin-share.png.
