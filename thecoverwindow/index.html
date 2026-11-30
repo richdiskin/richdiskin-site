@@ -516,15 +516,26 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
   }
 
   // Newest weekend Monday Morning QB page in the sitemap (college weekend editions are keyed to the Saturday).
-  function weekendReview(key, league){
+  function weekendReview(key, league, minIso){
     if (SITEMAP === null) return;
     var re = new RegExp("^" + STORIES.replace(/[.\/]/g, "\\$&") + "/" + league + "/monday-morning-qb/(\\d{4}-\\d{2}-\\d{2})/$"), best = null;
     SITEMAP.forEach(function(u){
       var m = re.exec(u); if (!m) return;
       if (league === "college" && new Date(m[1] + "T12:00:00Z").getUTCDay() !== 6) return;
+      if (minIso && m[1] < minIso) return;
       if (!best || m[1] > best) best = m[1];
     });
-    if (!best) return;
+    if (!best) {
+      var stale = document.getElementById(key + "-mmqb");
+      if (stale) {
+        var href = stale.getAttribute("href") || "";
+        var dm = /\/monday-morning-qb\/(\d{4}-\d{2}-\d{2})\//.exec(href);
+        // Keep a published static link whose date is not older than minIso (the Nov 29 NFL slot).
+        if (dm && (!minIso || dm[1] >= minIso)) return;
+        stale.remove();
+      }
+      return;
+    }
     var a = document.getElementById(key + "-mmqb");
     if (!a) {
       var box = document.querySelector("#" + key + "-slate .slate-links"); if (!box) return;
@@ -572,7 +583,9 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
       return isNaN(t) || t >= now;
     });
     var ul = document.getElementById("nfl-rows");
-    weekendReview("nfl", "nfl");
+    var minIso = null;
+    list.forEach(function(g){ var day = etDate(g.kickoff_utc); if (day && (!minIso || day < minIso)) minIso = day; });
+    weekendReview("nfl", "nfl", minIso);
     // New week not built on Games yet: keep the page's current NFL section, same as Games.
     var wk0 = STORIES + "/nfl/" + (data.season || 2026) + "/week-" + parseInt(data.week, 10) + "/";
     var built0 = false;
@@ -630,13 +643,27 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
     return fetch(FEED + path, {cache: "no-cache"}).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); });
   }
 
-  var sitemap = fetch(STORIES + "/sitemap.xml", {cache: "no-cache"})
-    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.text(); })
-    .then(function(t){
-      var set = new Set(), re = /<loc>\s*([^<\s]+)\s*<\/loc>/g, m;
-      while ((m = re.exec(t))) set.add(m[1]);
-      if (set.size) SITEMAP = set;
-    })
+  function locsFromXml(t){
+    var out = [], re = /<loc>\s*([^<\s]+)\s*<\/loc>/g, m;
+    while ((m = re.exec(t))) out.push(m[1]);
+    return out;
+  }
+  function isSitemap(u){ return /sitemap[^/]*\.xml$/i.test(u); }
+  function loadSitemap(url){
+    return fetch(url, {cache: "no-cache"})
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function(t){
+        var locs = locsFromXml(t), leaves = [], kids = [];
+        locs.forEach(function(u){ (isSitemap(u) ? kids : leaves).push(u); });
+        if (!kids.length) return leaves;
+        return Promise.all(kids.map(loadSitemap)).then(function(parts){
+          parts.forEach(function(p){ leaves = leaves.concat(p); });
+          return leaves;
+        });
+      });
+  }
+  var sitemap = loadSitemap(STORIES + "/sitemap.xml")
+    .then(function(list){ if (list && list.length) SITEMAP = new Set(list); })
     .catch(function(){ SITEMAP = null; });
 
   function load(key, path, render){
