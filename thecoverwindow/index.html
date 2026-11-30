@@ -230,7 +230,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
         <a class="link" href="https://stories.thecoverwindow.com/" target="_blank" rel="noopener"><span>The Cover Window: every college football and NFL game</span></a>
         <a class="link" href="https://stories.thecoverwindow.com/college/2026/nov-28/" target="_blank" rel="noopener"><span>College football, Nov 28</span></a>
         <a class="link" href="https://stories.thecoverwindow.com/nfl/2026/week-12/" target="_blank" rel="noopener"><span>NFL Week 12</span></a>
-        <a class="link" href="https://stories.thecoverwindow.com/nfl/monday-morning-qb/2026-11-29/" target="_blank" rel="noopener"><span>Monday Morning Quarterback: NFL weekend review, Nov 29, 2026</span></a>
+        <a class="link" href="https://stories.thecoverwindow.com/nfl/monday-morning-qb/2026-11-29/" target="_blank" rel="noopener"><span>Monday Morning Quarterback: NFL weekend review, Nov&nbsp;29,&nbsp;2026</span></a>
         <a class="link" href="https://stories.thecoverwindow.com/college/monday-morning-qb/2026-11-28/" target="_blank" rel="noopener"><span>Weekend review, Nov 28</span></a>
         <a class="link" href="https://stories.thecoverwindow.com/college/2026/nov-28/michigan-wolverines-at-ohio-state-buckeyes/fanatic/" target="_blank" rel="noopener"><span>Michigan at Ohio State, Fanatic</span></a>
         <a class="link" href="https://stories.thecoverwindow.com/college/2026/nov-28/auburn-tigers-at-alabama-crimson-tide/fanatic/" target="_blank" rel="noopener"><span>Auburn at Alabama, Fanatic</span></a>
@@ -275,7 +275,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
 <!-- sync:nfl:start -->
         <div class="slate-head">
           <h3 class="slate-title" id="nfl-title">NFL Week 12</h3>
-          <div class="slate-links"><a class="link" id="nfl-mmqb" href="https://stories.thecoverwindow.com/nfl/monday-morning-qb/2026-11-29/" target="_blank" rel="noopener"><span>Monday Morning Quarterback: NFL weekend review, Nov 29, 2026</span></a><a class="link" href="https://stories.thecoverwindow.com/nfl/" target="_blank" rel="noopener"><span>All NFL stories</span></a></div>
+          <div class="slate-links"><a class="link" id="nfl-mmqb" href="https://stories.thecoverwindow.com/nfl/monday-morning-qb/2026-11-29/" target="_blank" rel="noopener"><span>Monday Morning Quarterback: NFL weekend review, Nov&nbsp;29,&nbsp;2026</span></a><a class="link" href="https://stories.thecoverwindow.com/nfl/" target="_blank" rel="noopener"><span>All NFL stories</span></a></div>
         </div>
         <p class="section-line">Fanatic and Gambler (21+) previews for every Week 12 game, Thursday through Monday night.</p>
         <ul class="rows" id="nfl-rows" data-week="12">
@@ -533,7 +533,9 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
     var next = STORIES + "/" + league + "/monday-morning-qb/" + best + "/";
     var keep = a.getAttribute("href") === next && a.firstChild && a.firstChild.textContent;
     a.href = next;
+    var lockMdy = function(s){ return String(s || "").replace(/\b((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.?) (\d{1,2}), (\d{4})\b/g, "$1\u00a0$2,\u00a0$3"); };
     if (!keep) a.firstChild.textContent = "Weekend review, " + MONTHS[parseInt(best.slice(5, 7), 10) - 1].replace(/^./, function(c){ return c.toUpperCase(); }) + " " + parseInt(best.slice(8, 10), 10);
+    else a.firstChild.textContent = lockMdy(a.firstChild.textContent);
     if (league !== "college") return;
     var nd = new Date(best + "T12:00:00Z"); nd.setUTCDate(nd.getUTCDate() + 1);
     var sun = nd.toISOString().slice(0, 10), su = STORIES + "/college/monday-morning-qb/" + sun + "/";
