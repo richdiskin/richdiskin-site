@@ -75,7 +75,7 @@ img{display:block;max-width:100%}
 /* ---------- Projects ---------- */
 .projects{padding:clamp(96px,12vw,168px) 0 clamp(96px,11vw,152px);border-top:1px solid var(--line)}
 .grid{display:grid;grid-template-columns:1fr;gap:clamp(28px,3vw,40px);margin-top:clamp(40px,5vw,64px)}
-@media (min-width:860px){.grid{grid-template-columns:1fr 1fr}}
+@media (min-width:860px){.grid{grid-template-columns:1fr 1fr}.projects .grid{align-items:start}}
 .card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);color:inherit;
   transition:border-color .5s ease,transform .5s ease,box-shadow .5s ease}
 .card:hover,.card:focus-visible{border-color:rgba(212,182,122,.38);transform:translateY(-4px);box-shadow:0 28px 60px -34px rgba(0,0,0,.9)}
