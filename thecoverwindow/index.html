@@ -467,12 +467,17 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
       if (minIso && m[1] < minIso) return;
       if (!best || m[1] > best) best = m[1];
     });
-    // Keep the newest MMQB until a newer edition exists. A games.json week
-    // rollover must not drop that link when the sitemap has no newer one.
-    // An older static href is still replaced when a newer edition is present.
-    if (!best) best = latest;
-    if (!best) return;
+    // Keep a static MMQB whose date is on or after the newest sitemap date.
+    // Only fall back to latest when the static slot is missing or older, so a
+    // sitemap that still lists Nov 22 cannot rewrite a published Nov 29 slot.
     var a = document.getElementById(key + "-mmqb");
+    if (!best) {
+      var staticHref = a ? (a.getAttribute("href") || "") : "";
+      var staticDate = ( /\/monday-morning-qb\/(\d{4}-\d{2}-\d{2})\//.exec(staticHref) || [] )[1] || null;
+      if (staticDate && (!latest || staticDate >= latest)) return;
+      if (!latest) return;
+      best = latest;
+    }
     if (!a) {
       var box = document.querySelector("#" + key + "-slate .slate-links"); if (!box) return;
       a = link(STORIES, ""); a.id = key + "-mmqb"; box.insertBefore(a, box.firstChild);
@@ -481,8 +486,21 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
     var keep = a.getAttribute("href") === next && a.firstChild && a.firstChild.textContent;
     a.href = next;
     var lockMdy = function(s){ return String(s || "").replace(/\b((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.?) (\d{1,2}), (\d{4})\b/g, "$1\u00a0$2,\u00a0$3"); };
-    if (!keep) a.firstChild.textContent = "Weekend review, " + MONTHS[parseInt(best.slice(5, 7), 10) - 1].replace(/^./, function(c){ return c.toUpperCase(); }) + " " + parseInt(best.slice(8, 10), 10);
-    else a.firstChild.textContent = lockMdy(a.firstChild.textContent);
+    if (keep) a.firstChild.textContent = lockMdy(a.firstChild.textContent);
+    else if (league === "nfl") {
+      var nflLabel = "Monday Morning Quarterback: NFL weekend review, " + MONTHS[parseInt(best.slice(5, 7), 10) - 1].replace(/^./, function(c){ return c.toUpperCase(); }) + " " + parseInt(best.slice(8, 10), 10) + ", " + best.slice(0, 4);
+      a.firstChild.textContent = lockMdy(nflLabel);
+      fetch(next, {cache: "no-cache"}).then(function(r){ if (!r.ok) return null; return r.text(); }).then(function(html){
+        if (!html) return;
+        var hm = /<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html);
+        if (!hm) return;
+        var wrap = document.createElement("div"); wrap.innerHTML = hm[1];
+        var h1 = String(wrap.textContent || "").replace(/\s+/g, " ").trim();
+        if (h1 && a.getAttribute("href") === next && a.firstChild) a.firstChild.textContent = lockMdy(h1);
+      }).catch(function(){});
+    } else {
+      a.firstChild.textContent = "Weekend review, " + MONTHS[parseInt(best.slice(5, 7), 10) - 1].replace(/^./, function(c){ return c.toUpperCase(); }) + " " + parseInt(best.slice(8, 10), 10);
+    }
     if (league !== "college") return;
     var nd = new Date(best + "T12:00:00Z"); nd.setUTCDate(nd.getUTCDate() + 1);
     var sun = nd.toISOString().slice(0, 10), su = STORIES + "/college/monday-morning-qb/" + sun + "/";
