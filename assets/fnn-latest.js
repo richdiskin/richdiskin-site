@@ -1,8 +1,9 @@
 /* FNN "Today's Paper" block on richdiskin.com/fnn/.
    Hydrates the static fallback from stories.fnnfakenewsnetwork.com (Today's Paper page,
    then the RSS feed). Fetched copy is applied with textContent only. Never writes innerHTML.
-   Fails safe: on any error, a bad shape, or an edition that is not newer than the static
-   one, the static block is left exactly as published. */
+   Updates on a newer edition, or a same-day re-edition with a different story list.
+   Fails safe: on any error, a bad shape, an older edition, or a same-day edition with the
+   same stories, the static block is left exactly as published. */
 (function (root) {
   var HOST = "stories.fnnfakenewsnetwork.com";
   var ORIGIN = "https://" + HOST;
@@ -127,14 +128,24 @@
     return iso && parts(iso) ? iso : "";
   }
 
-  // Valid, newer than the static edition, and not from the future (one day of slack for time zones).
-  function acceptable(data, current, today) {
+  function hrefsOf(list) {
+    var out = [], as = list ? list.querySelectorAll("li > a[href]") : [];
+    for (var i = 0; i < as.length; i++) out.push(safeStoryUrl(as[i].getAttribute("href")) || as[i].getAttribute("href"));
+    return out;
+  }
+
+  // Valid, not from the future (one day of slack for time zones), and either a newer edition or a
+  // same-day re-edition with a different story list (e.g. a new lead mid-day). Never an older date.
+  function acceptable(data, current, today, currentHrefs) {
     if (!data || !data.iso || !parts(data.iso)) return false;
     if (!data.items || !data.items.length) return false;
     if (!current) return false;
-    if (data.iso <= current) return false;
     if (today && data.iso > addDays(today, 1)) return false;
-    return true;
+    if (data.iso > current) return true;
+    if (data.iso < current) return false;
+    var cur = currentHrefs || [], next = data.items.map(function (it) { return it.href; });
+    if (next.length < Math.min(MAX, cur.length)) return false; // a thinner same-day list is not a re-edition
+    return next.join("\n") !== cur.join("\n");
   }
 
   function build(doc, data) {
@@ -162,7 +173,7 @@
   function apply(doc, data, now) {
     var note = doc.getElementById("fnn-latest-note"), list = doc.getElementById("fnn-latest-list");
     if (!note || !list) return false;
-    if (!acceptable(data, staticIso(note, list), todayIso(now))) return false;
+    if (!acceptable(data, staticIso(note, list), todayIso(now), hrefsOf(list))) return false;
     var frag = build(doc, data); // build fully before touching the page
     while (list.firstChild) list.removeChild(list.firstChild);
     list.appendChild(frag);
@@ -184,9 +195,14 @@
     function tryFeed() {
       return get(FEED).then(function (x) { return apply(doc, fromFeedXml(x)); });
     }
+    // Use the feed only when Today's Paper itself is unavailable or unreadable, so a readable
+    // paper that is already current is never overridden by the feed's order.
     return get(PAPER)
-      .then(function (h) { return apply(doc, fromPaperHtml(h)) || tryFeed(); })
-      .catch(function () { return tryFeed(); })
+      .then(function (h) {
+        var d = fromPaperHtml(h);
+        if (d && d.iso && d.items.length) return apply(doc, d);
+        return tryFeed();
+      }, function () { return tryFeed(); })
       .catch(function () { return false; /* keep the static block */ });
   }
 
@@ -198,6 +214,7 @@
     shortDate: shortDate,
     fromPaperHtml: fromPaperHtml,
     fromFeedXml: fromFeedXml,
+    acceptable: acceptable,
     apply: apply,
     boot: boot
   };

@@ -87,3 +87,5 @@ section.fnn-fff .fff-sitefoot{display:flex;flex-wrap:wrap;align-items:center;jus
 section.fnn-fff .fff-sitefoot a{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--fff-ink)}
 section.fnn-fff .fff-sitefoot a:hover,section.fnn-fff .fff-sitefoot a:focus-visible{color:var(--fff-gold)}
 section.fnn-fff .fff-sitefoot .dot{color:var(--fff-gold)}
+.fff-credit{margin:0!important;font-size:.875rem!important;line-height:1.5!important;color:var(--fff-muted)!important}
+.fff-lead h3,.fff-card h3,.fff-deck{min-width:0!important;overflow-wrap:anywhere!important}
