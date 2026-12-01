@@ -492,10 +492,10 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
       a.firstChild.textContent = lockMdy(nflLabel);
       fetch(next, {cache: "no-cache"}).then(function(r){ if (!r.ok) return null; return r.text(); }).then(function(html){
         if (!html) return;
-        var hm = /<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html);
-        if (!hm) return;
-        var wrap = document.createElement("div"); wrap.innerHTML = hm[1];
-        var h1 = String(wrap.textContent || "").replace(/\s+/g, " ").trim();
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var h1el = doc.getElementsByTagName("h1")[0];
+        if (!h1el) return;
+        var h1 = String(h1el.textContent || "").replace(/\s+/g, " ").trim();
         if (h1 && a.getAttribute("href") === next && a.firstChild) a.firstChild.textContent = lockMdy(h1);
       }).catch(function(){});
     } else {
