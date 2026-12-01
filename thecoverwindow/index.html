@@ -459,24 +459,19 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
   // Newest weekend Monday Morning QB page in the sitemap (college weekend editions are keyed to the Saturday).
   function weekendReview(key, league, minIso){
     if (SITEMAP === null) return;
-    var re = new RegExp("^" + STORIES.replace(/[.\/]/g, "\\$&") + "/" + league + "/monday-morning-qb/(\\d{4}-\\d{2}-\\d{2})/$"), best = null;
+    var re = new RegExp("^" + STORIES.replace(/[.\/]/g, "\\$&") + "/" + league + "/monday-morning-qb/(\\d{4}-\\d{2}-\\d{2})/$"), best = null, latest = null;
     SITEMAP.forEach(function(u){
       var m = re.exec(u); if (!m) return;
       if (league === "college" && new Date(m[1] + "T12:00:00Z").getUTCDay() !== 6) return;
+      if (!latest || m[1] > latest) latest = m[1];
       if (minIso && m[1] < minIso) return;
       if (!best || m[1] > best) best = m[1];
     });
-    if (!best) {
-      var stale = document.getElementById(key + "-mmqb");
-      if (stale) {
-        var href = stale.getAttribute("href") || "";
-        var dm = /\/monday-morning-qb\/(\d{4}-\d{2}-\d{2})\//.exec(href);
-        // Keep a published static link whose date is not older than minIso (the Nov 29 NFL slot).
-        if (dm && (!minIso || dm[1] >= minIso)) return;
-        stale.remove();
-      }
-      return;
-    }
+    // Keep the newest MMQB until a newer edition exists. A games.json week
+    // rollover must not drop that link when the sitemap has no newer one.
+    // An older static href is still replaced when a newer edition is present.
+    if (!best) best = latest;
+    if (!best) return;
     var a = document.getElementById(key + "-mmqb");
     if (!a) {
       var box = document.querySelector("#" + key + "-slate .slate-links"); if (!box) return;
