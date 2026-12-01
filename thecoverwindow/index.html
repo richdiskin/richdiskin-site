@@ -228,13 +228,13 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
       </div>
       <nav class="now-links" aria-label="The Cover Window, current games">
         <a class="link" href="https://stories.thecoverwindow.com/" target="_blank" rel="noopener"><span>The Cover Window: every college football and NFL game</span></a>
-        <a class="link" href="https://stories.thecoverwindow.com/college/2026/dec-05/" target="_blank" rel="noopener"><span>College football, Saturday Dec&nbsp;5,&nbsp;2026: games</span></a>
-        <a class="link" href="https://stories.thecoverwindow.com/nfl/2026/week-12/" target="_blank" rel="noopener"><span>NFL Week 12</span></a>
+        <a class="link" id="cw-college-week" href="https://stories.thecoverwindow.com/college/2026/dec-05/" target="_blank" rel="noopener"><span>College football, Saturday Dec&nbsp;5,&nbsp;2026: games</span></a>
+        <a class="link" id="cw-nfl-week" href="https://stories.thecoverwindow.com/nfl/2026/week-12/" target="_blank" rel="noopener"><span>NFL Week 12</span></a>
         <a class="link" href="https://stories.thecoverwindow.com/nfl/monday-morning-qb/2026-11-29/" target="_blank" rel="noopener"><span>Monday Morning Quarterback: NFL weekend review, Nov&nbsp;29,&nbsp;2026</span></a>
         <a class="link" href="https://stories.thecoverwindow.com/college/monday-morning-qb/2026-11-28/" target="_blank" rel="noopener"><span>Weekend review, Nov 28</span></a>
-        <a class="link" href="https://stories.thecoverwindow.com/college/2026/dec-05/texas-tech-red-raiders-at-utah-utes/fanatic/" target="_blank" rel="noopener"><span>Texas Tech Red Raiders vs Utah Utes: The Last Big 12 Title</span></a>
-        <a class="link" href="https://stories.thecoverwindow.com/college/2026/dec-05/wake-forest-demon-deacons-at-miami-hurricanes/fanatic/" target="_blank" rel="noopener"><span>Wake Forest Demon Deacons vs Miami Hurricanes: Charlotte Finale</span></a>
-        <a class="link" href="https://stories.thecoverwindow.com/college/2026/dec-05/texas-longhorns-at-georgia-bulldogs/fanatic/" target="_blank" rel="noopener"><span>Texas Longhorns vs Georgia Bulldogs: The Final SEC Encore</span></a>
+        <a class="link" id="cw-featured-0" href="https://stories.thecoverwindow.com/college/2026/dec-05/texas-tech-red-raiders-at-utah-utes/fanatic/" target="_blank" rel="noopener"><span>Texas Tech Red Raiders vs Utah Utes: The Last Big 12 Title</span></a>
+        <a class="link" id="cw-featured-1" href="https://stories.thecoverwindow.com/college/2026/dec-05/wake-forest-demon-deacons-at-miami-hurricanes/fanatic/" target="_blank" rel="noopener"><span>Wake Forest Demon Deacons vs Miami Hurricanes: Charlotte Finale</span></a>
+        <a class="link" id="cw-featured-2" href="https://stories.thecoverwindow.com/college/2026/dec-05/texas-longhorns-at-georgia-bulldogs/fanatic/" target="_blank" rel="noopener"><span>Texas Longhorns vs Georgia Bulldogs: The Final SEC Encore</span></a>
       </nav>
     </div>
   </div>
@@ -384,6 +384,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
   </div>
 </footer>
 
+<script src="/assets/cover-window-current.js"></script>
 <script>
 (function(){
   var FEED = "https://raw.githubusercontent.com/richdiskin/cover-window-data/main/";
@@ -545,6 +546,13 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
     var built0 = false;
     if (SITEMAP !== null) SITEMAP.forEach(function(u){ if (u.indexOf(wk0) === 0 && /\/fanatic\/$/.test(u)) built0 = true; });
     if (!built0) { var sn0 = document.getElementById("nfl-status"); if (sn0) sn0.remove(); return; }
+    if (window.CWCurrent) {
+      CWCurrent.updateNflNowLinks(data, { prefix: function(prefix, endRe){
+        var built = false;
+        SITEMAP.forEach(function(u){ if (u.indexOf(prefix) === 0 && (!endRe || endRe.test(u))) built = true; });
+        return built;
+      }});
+    }
     // finished week: keep the static next-week rows, unless they are this same week (then add the recaps)
     if (!upcoming.length && (!ul || ul.getAttribute("data-week") !== String(data.week))) return;
     if (data.slate) document.getElementById("nfl-title").textContent = data.slate;
@@ -573,7 +581,9 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
     var folder = STORIES + "/college/" + day.slice(0, 4) + "/" + MONTHS[parseInt(day.slice(5, 7), 10) - 1] + "-" + day.slice(8, 10);
     // New week not built on Games yet: keep the page's current college section, same as Games.
     if (SITEMAP === null || !SITEMAP.has(folder + "/")) { var st0 = document.getElementById("cfb-status"); if (st0) st0.remove(); return; }
-    if (data.slate) document.getElementById("cfb-title").textContent = data.slate;
+    if (window.CWCurrent) {
+      CWCurrent.updateCollegeNowLinks(list, day, folder, function(u){ return SITEMAP.has(u); });
+    }
     var index = folder + "/";
     var ul = document.getElementById("cfb-rows");
     ul.innerHTML = "";
