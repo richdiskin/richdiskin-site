@@ -232,7 +232,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
         <a class="link" id="cw-college-week" href="https://stories.thecoverwindow.com/college/2026/dec-12/" target="_blank" rel="noopener"><span>College football, Saturday Dec&nbsp;12,&nbsp;2026: games</span></a>
         <a class="link" id="cw-nfl-week" href="https://stories.thecoverwindow.com/nfl/2026/week-13/" target="_blank" rel="noopener"><span>NFL Week 13</span></a>
         <a class="link" href="https://stories.thecoverwindow.com/nfl/monday-morning-qb/2026-11-29/" target="_blank" rel="noopener"><span>Monday Morning Quarterback: NFL weekend review, Nov&nbsp;29,&nbsp;2026</span></a>
-        <a class="link" href="https://stories.thecoverwindow.com/college/monday-morning-qb/2026-11-28/" target="_blank" rel="noopener"><span>Weekend review, Nov 28</span></a>
+        <a class="link" href="https://stories.thecoverwindow.com/college/monday-morning-qb/2026-12-05/" target="_blank" rel="noopener"><span>Weekend review, Dec 5</span></a>
         <a class="link" id="cw-featured-0" href="https://stories.thecoverwindow.com/college/2026/dec-12/navy-midshipmen-at-army-black-knights/fanatic/" target="_blank" rel="noopener"><span>Navy Midshipmen vs Army Black Knights: Who Sings Second</span></a>
         <a class="link" id="cw-featured-1" hidden href="https://stories.thecoverwindow.com/college/2026/dec-12/" target="_blank" rel="noopener"><span></span></a>
         <a class="link" id="cw-featured-2" hidden href="https://stories.thecoverwindow.com/college/2026/dec-12/" target="_blank" rel="noopener"><span></span></a>
@@ -301,7 +301,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
 <!-- sync:cfb:start -->
         <div class="slate-head">
           <h3 class="slate-title" id="cfb-title">College football, Saturday Dec&nbsp;12,&nbsp;2026: games</h3>
-          <div class="slate-links"><a class="link" id="cfb-mmqb" href="https://stories.thecoverwindow.com/college/monday-morning-qb/2026-11-28/" target="_blank" rel="noopener"><span>Weekend review, Nov 28</span></a><a class="link" id="cfb-conf" href="https://stories.thecoverwindow.com/college/conferences/" target="_blank" rel="noopener"><span>Conference podcasts</span></a><a class="link" href="https://stories.thecoverwindow.com/college/" target="_blank" rel="noopener"><span>All college stories</span></a></div>
+          <div class="slate-links"><a class="link" id="cfb-mmqb" href="https://stories.thecoverwindow.com/college/monday-morning-qb/2026-12-05/" target="_blank" rel="noopener"><span>Weekend review, Dec 5</span></a><a class="link" id="cfb-conf" href="https://stories.thecoverwindow.com/college/conferences/" target="_blank" rel="noopener"><span>Conference podcasts</span></a><a class="link" href="https://stories.thecoverwindow.com/college/" target="_blank" rel="noopener"><span>All college stories</span></a></div>
         </div>
         <ul class="rows" id="cfb-rows">
           <li class="row"><div><a class="matchup" href="https://stories.thecoverwindow.com/college/2026/dec-12/navy-midshipmen-at-army-black-knights/fanatic/" target="_blank" rel="noopener">Navy Midshipmen at Army Black Knights</a><p class="meta">3:00 PM ET Sat Dec 12</p></div><div class="row-links"><a class="link" href="https://stories.thecoverwindow.com/college/2026/dec-12/navy-midshipmen-at-army-black-knights/fanatic/" target="_blank" rel="noopener"><span>Fanatic story</span></a><a class="link" href="https://stories.thecoverwindow.com/college/2026/dec-12/navy-midshipmen-at-army-black-knights/gambler/" target="_blank" rel="noopener"><span>Gambler story (21+)</span></a></div></li>
@@ -462,9 +462,11 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
     // Only fall back to latest when the static slot is missing or older, so a
     // sitemap that still lists Nov 22 cannot rewrite a published Nov 29 slot.
     var a = document.getElementById(key + "-mmqb");
+    var staticHref = a ? (a.getAttribute("href") || "") : "";
+    var staticDate = ( /\/monday-morning-qb\/(\d{4}-\d{2}-\d{2})\//.exec(staticHref) || [] )[1] || null;
+    // Also keep a newer static date when the sitemap still lists an older week.
+    if (staticDate && best && staticDate >= best) return;
     if (!best) {
-      var staticHref = a ? (a.getAttribute("href") || "") : "";
-      var staticDate = ( /\/monday-morning-qb\/(\d{4}-\d{2}-\d{2})\//.exec(staticHref) || [] )[1] || null;
       if (staticDate && (!latest || staticDate >= latest)) return;
       if (!latest) return;
       best = latest;
