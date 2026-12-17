@@ -326,7 +326,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
       <div class="grid">
         <a class="card" href="https://stories.thecoverwindow.com/college/2026/nov-21/ohio-state-buckeyes-at-nebraska-cornhuskers/gambler/podcast/" target="_blank" rel="noopener">
           <div class="body">
-            <span class="kicker">Gambler (21+) · Sat Nov 21</span>
+            <span class="kicker">Gambler (21+)</span>
             <h3>Ohio State at Nebraska</h3>
             <p>The Gambler Podcast&nbsp;(21+), hosted by Snake Blitzskin.</p>
             <span class="card-arrow" aria-hidden="true"><span class="arrow"></span></span>
@@ -334,7 +334,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
         </a>
         <a class="card" href="https://stories.thecoverwindow.com/college/2026/nov-21/byu-cougars-at-kansas-jayhawks/gambler/podcast/" target="_blank" rel="noopener">
           <div class="body">
-            <span class="kicker">Gambler (21+) · Sat Nov 21</span>
+            <span class="kicker">Gambler (21+)</span>
             <h3>BYU at Kansas</h3>
             <p>The Gambler Podcast&nbsp;(21+), hosted by Snake Blitzskin.</p>
             <span class="card-arrow" aria-hidden="true"><span class="arrow"></span></span>
@@ -342,7 +342,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
         </a>
         <a class="card" href="https://stories.thecoverwindow.com/college/2026/nov-21/vanderbilt-commodores-at-florida-gators/gambler/podcast/" target="_blank" rel="noopener">
           <div class="body">
-            <span class="kicker">Gambler (21+) · Sat Nov 21</span>
+            <span class="kicker">Gambler (21+)</span>
             <h3>Vanderbilt at Florida</h3>
             <p>The Gambler Podcast&nbsp;(21+), hosted by Snake Blitzskin.</p>
             <span class="card-arrow" aria-hidden="true"><span class="arrow"></span></span>
@@ -615,6 +615,18 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
       ul.appendChild(row(g, r));
     });
     var st = document.getElementById("cfb-status"); if (st) st.remove();
+    // Every game on this college slate has kicked off: leave a link to the week page instead of an empty list.
+    if (!ul.children.length && SITEMAP.has(index)) {
+      var done = el("li", "row"), dm = el("div");
+      var weekTitle = document.getElementById("cfb-title");
+      var weekLabel = weekTitle ? weekTitle.textContent.replace(/\s+/g, " ").trim() : "";
+      var wa = ext(el("a", "matchup", weekLabel || "College football: games")); wa.href = index;
+      dm.appendChild(wa);
+      done.appendChild(dm);
+      var dl = el("div", "row-links"); dl.appendChild(link(index, "Week page"));
+      done.appendChild(dl);
+      ul.appendChild(done);
+    }
     if (list.length > 8) {
       var rows = ul.children;
       for (var j = 8; j < rows.length; j++) rows[j].hidden = true;
