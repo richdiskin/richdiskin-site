@@ -206,6 +206,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
 @media (max-width:640px){.show-all{width:100%;letter-spacing:.14em;padding:0 16px}}
 .now-links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:clamp(28px,4vw,40px);max-width:54em}
 .now-links .link{text-transform:none;letter-spacing:.04em}
+.sport-links{margin-top:6px}
 </style>
 <script data-goatcounter="https://richdiskin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -236,6 +237,13 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
         <a class="link" id="cw-featured-0" href="https://stories.thecoverwindow.com/college/2026/dec-26/illinois-fighting-illini-at-north-carolina-tar-heels/fanatic/" target="_blank" rel="noopener"><span>Duke&#x27;s Mayo Bowl: Illinois Fighting Illini and North Carolina Tar Heels Collide in Charlotte</span></a>
         <a class="link" id="cw-featured-1" href="https://stories.thecoverwindow.com/college/2026/dec-26/marshall-thundering-herd-at-central-michigan-chippewas/fanatic/" target="_blank" rel="noopener"><span>68 Ventures Bowl: Marshall Thundering Herd and Central Michigan Chippewas Square Off in Mobile</span></a>
         <a class="link" id="cw-featured-2" href="https://stories.thecoverwindow.com/college/2026/dec-26/minnesota-golden-gophers-at-ucf-knights/fanatic/" target="_blank" rel="noopener"><span>Cactus Bowl: Minnesota Golden Gophers and UCF Knights Close Saturday Night in Tempe</span></a>
+      </nav>
+      <nav class="now-links sport-links" aria-label="The Cover Window, more sports">
+        <a class="link" href="https://stories.thecoverwindow.com/nba/" target="_blank" rel="noopener"><span>NBA</span></a>
+        <a class="link" href="https://stories.thecoverwindow.com/college-basketball/" target="_blank" rel="noopener"><span>College Basketball</span></a>
+        <a class="link" href="https://stories.thecoverwindow.com/nhl/" target="_blank" rel="noopener"><span>NHL</span></a>
+        <a class="link" href="https://stories.thecoverwindow.com/ufc/" target="_blank" rel="noopener"><span>UFC</span></a>
+        <a class="link" href="https://stories.thecoverwindow.com/mlb/" target="_blank" rel="noopener"><span>Baseball</span></a>
       </nav>
     </div>
   </div>
@@ -626,10 +634,11 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
       done.appendChild(dl);
       ul.appendChild(done);
     }
-    if (list.length > 8) {
+    // Only offer "Show all" when more than 8 rows are actually rendered (played games are left off).
+    if (ul.children.length > 8) {
       var rows = ul.children;
       for (var j = 8; j < rows.length; j++) rows[j].hidden = true;
-      var b = el("button", "btn show-all", "Show all " + list.length + " college games");
+      var b = el("button", "btn show-all", "Show all " + rows.length + " college games");
       b.type = "button";
       b.addEventListener("click", function(){ for (var k = 0; k < rows.length; k++) rows[k].hidden = false; b.remove(); });
       ul.parentNode.appendChild(b);
