@@ -208,7 +208,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
 .site-head{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,10,10,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:background .3s ease,border-color .3s ease}
 .site-head.scrolled{background:#0A0A0A;border-bottom-color:var(--line)}
 .site-head .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-.site-head .brand{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:44px;min-width:44px;font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:-.01em;line-height:1;color:var(--ink)}
+.site-head .brand{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:44px;min-width:44px;font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:-.01em;line-height:1;color:var(--ink)}
 .site-head .nav-desktop{display:none;align-items:center;gap:clamp(16px,2vw,30px)}
 .site-head .nav-desktop a,.site-head .nav-panel a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--sans);font-size:14px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);transition:color .3s ease}
 .site-head .nav-desktop a:hover,.site-head .nav-panel a:hover,.site-head .brand:hover{color:var(--gold)}
@@ -224,7 +224,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
 .site-head .nav-panel nav{display:flex;flex-direction:column;padding:4px var(--pad) 14px}
 .site-head .nav-panel a{width:100%;border-bottom:1px solid var(--line)}
 @media (max-width:640px){.hero-bg .photo-credit{top:calc(64px + 10px);bottom:auto}}
-@media (min-width:900px){.site-head .nav-desktop{display:flex}.site-head .nav-desktop a{white-space:nowrap}.site-head .menu-btn{display:none}.site-head .nav-panel{display:none!important}}
+@media (min-width:900px){.site-head .bar{max-width:none;padding:0 clamp(24px,4vw,56px)}.site-head .nav-desktop{display:flex;margin-left:auto;justify-content:flex-end}.site-head .nav-desktop a{white-space:nowrap}.site-head .menu-btn{display:none}.site-head .nav-panel{display:none!important}}
 /* ---------- Sport shortcut tap targets ---------- */
 .sport-links .link{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px}
 /* ---------- Photo credits ---------- */
@@ -365,7 +365,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
 </style></noscript>
 
 <header class="hero">
-  <div class="hero-bg" aria-hidden="true"><img src="/assets/nfl-action.jpg" alt="" width="1280" height="720" fetchpriority="high"><span class="photo-credit">Photo: Rich Diskin</span></div>
+  <div class="hero-bg" aria-hidden="true"><img src="/assets/nfl-action.jpg" alt="" width="1280" height="720" fetchpriority="high"><span class="photo-credit">Artwork: Rich Diskin</span></div>
   <div class="hero-inner">
     <div class="hero-copy">
       <h1 class="name"><span>Rich</span> <span>Diskin</span></h1>
@@ -384,7 +384,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
       <div class="grid">
         <div class="cw-block">
           <a class="card" href="/thecoverwindow/">
-            <div class="media"><img src="/assets/college-gameday.jpg" alt="College football team running onto the field under stadium lights" width="1280" height="720" loading="lazy"><span class="tag">College football · NFL</span><span class="photo-credit">Photo: Rich Diskin</span></div>
+            <div class="media"><img src="/assets/college-gameday.jpg" alt="College football team running onto the field under stadium lights" width="1280" height="720" loading="lazy"><span class="tag">College football · NFL</span><span class="photo-credit">Artwork: Rich Diskin</span></div>
             <div class="body">
               <h3>The Cover Window</h3>
               <p>The Cover Window: every college football and NFL game.</p>
@@ -406,7 +406,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
           </nav>
         </div>
         <a class="card" href="/webdevelopment">
-          <div class="media"><img src="/assets/webdesign.jpg" alt="Restaurant website shown on a laptop and phone" width="1280" height="720" loading="lazy"><span class="tag">Built to convert</span><span class="photo-credit">Photo: Rich Diskin</span></div>
+          <div class="media"><img src="/assets/webdesign.jpg" alt="Restaurant website shown on a laptop and phone" width="1280" height="720" loading="lazy"><span class="tag">Built to convert</span><span class="photo-credit">Artwork: Rich Diskin</span></div>
           <div class="body">
             <h3>Web Development</h3>
             <p>Fast, sharp, mobile-first websites for local businesses.</p>
@@ -427,7 +427,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
           </div>
         </a>
         <a class="card card-fff" href="/faithfamilyfreedom/">
-          <div class="media"><img src="/faithfamilyfreedom/images/chapel.jpg" alt="Morning light through stained glass falling across an open Bible" width="1600" height="900" loading="lazy"><span class="tag">Soli Deo Gloria</span><span class="photo-credit">Photo: Rich Diskin</span></div>
+          <div class="media"><img src="/faithfamilyfreedom/images/chapel.jpg" alt="Morning light through stained glass falling across an open Bible" width="1600" height="900" loading="lazy"><span class="tag">Soli Deo Gloria</span><span class="photo-credit">Artwork: Rich Diskin</span></div>
           <div class="body">
             <h3>Faith Family&nbsp;Freedom</h3>
             <p>Stories offered for the glory of God.</p>
@@ -439,7 +439,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
   </section>
 
   <section class="next" aria-labelledby="next-label">
-    <div class="next-bg" aria-hidden="true"><img src="/assets/predictive.jpg" alt="" width="1280" height="720" loading="lazy"><span class="photo-credit">Photo: Rich Diskin</span></div>
+    <div class="next-bg" aria-hidden="true"><img src="/assets/predictive.jpg" alt="" width="1280" height="720" loading="lazy"><span class="photo-credit">Artwork: Rich Diskin</span></div>
     <div class="wrap">
       <h2 class="label" id="next-label">What's next</h2>
       <p class="next-line">Built on data. <em>Built for what's next.</em></p>
@@ -457,10 +457,6 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
 <footer>
   <div class="wrap foot">
     <a href="https://www.richdiskin.com/">Created by Rich Diskin</a><span class="dot" aria-hidden="true">·</span>
-    <a href="/thecoverwindow/">The Cover Window</a><span class="dot" aria-hidden="true">·</span>
-    <a href="/fnn/">FNN Fake News Network</a><span class="dot" aria-hidden="true">·</span>
-    <a href="https://stories.fnnfakenewsnetwork.com/mogazine/" target="_blank" rel="noopener">The MOGazine</a><span class="dot" aria-hidden="true">·</span>
-    <a href="/faithfamilyfreedom/">Faith Family Freedom</a><span class="dot" aria-hidden="true">·</span>
     <a href="/webdevelopment">Web Development</a><span class="dot" aria-hidden="true">·</span>
     <a href="https://x.com/TheCoverWindow" target="_blank" rel="noopener">@TheCoverWindow on X</a>
   </div>
