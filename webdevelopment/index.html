@@ -368,6 +368,35 @@ h1,h2,h3,.name{color:#F7F4EE}
 <script data-goatcounter="https://richdiskin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>
 .rdn-colophon{margin:0;padding:0 1rem .85rem;text-align:center;font-size:.75rem;line-height:1.4;letter-spacing:.04em;color:#c9c3b6;background:#090a0d}
+
+/* ---------- Step 2: AstroWind-inspired agency storefront polish (Dec 27, 2026). Same palette and fonts. ---------- */
+.section{padding:clamp(52px,6.5vw,96px) 0}
+.label{margin-bottom:clamp(22px,3vw,36px)}
+.steps{position:relative}
+.steps .card{position:relative;border-top:2px solid rgba(232,193,90,.75);padding-top:clamp(22px,2.4vw,30px)}
+.step-n{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:46px;height:46px;border-radius:50%;
+  border:1px solid #E8C15A;color:#E8C15A;
+  font-family:var(--serif);font-weight:400;font-size:20px;letter-spacing:.04em;
+}
+.steps .card h3{margin-top:16px}
+@media (min-width:860px){
+  .steps::before{content:"";position:absolute;left:8%;right:8%;top:23px;height:1px;background:linear-gradient(90deg,rgba(232,193,90,0),rgba(232,193,90,.55),rgba(232,193,90,0));pointer-events:none}
+  .steps .card{background:transparent;border-left-color:transparent;border-right-color:transparent;border-bottom-color:transparent}
+  .steps .card:hover{transform:none;box-shadow:none}
+  .step-n{background:var(--bg, #090A0D);position:relative;z-index:1}
+}
+.wd-service-grid{display:grid;grid-template-columns:1fr;gap:clamp(14px,1.8vw,24px)}
+@media (min-width:860px){.wd-service-grid{grid-template-columns:1fr 1fr 1fr}}
+.wd-service{border-top:2px solid rgba(232,193,90,.75)}
+.wd-service h3{margin-top:0}
+.wd-service ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.wd-service li{position:relative;padding-left:1.15rem;font-size:16px;line-height:1.5;color:rgba(247,244,238,.82)}
+.wd-service li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:#E8C15A}
+.wd-compare-cta{margin:26px 0 0;text-align:center}
+.price-card{border-top:2px solid rgba(232,193,90,.55)}
+.price-card.featured{border-top-color:#E8C15A}
 </style>
 <link rel="stylesheet" href="/assets/site-ux.css">
 </head>
@@ -461,7 +490,8 @@ h1,h2,h3,.name{color:#F7F4EE}
       </div>
       <p class="wd-compare-note">Drag left or right, or tap the slider and use the arrow keys.</p>
     </div>
-  </section>
+  <p class="wd-compare-cta"><a class="btn btn-solid" href="#contact">Get a free 24-hour mockup</a></p>
+      </section>
 
   <section id="about" class="section section-alt" aria-labelledby="about-heading">
     <div class="wrap about-grid">
@@ -473,6 +503,40 @@ h1,h2,h3,.name{color:#F7F4EE}
           <p>A lot of owners start with a big idea for their website and end up with a template that never matched what they pictured. I take that original idea and finally build it the right way. I'll show you a free mockup within 24 hours, and if you love it, I handle the rest: the design, your domain, cleaning up your Google listing, even QR codes for your tables.</p>
           <p>I build and update every site with Grok Build, an AI-powered website tool, so changes happen fast and your site stays modern. I'm based in South Florida and work with clients anywhere.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section wd-services" aria-labelledby="services-label">
+    <div class="wrap">
+      <h2 class="label" id="services-label">What I build for you</h2>
+      <div class="wd-service-grid">
+        <article class="card wd-service">
+          <h3>A new website</h3>
+          <ul>
+            <li>A brand-new custom site built from scratch</li>
+            <li>Whether you have a site now or not</li>
+            <li>Keep your same web address if you already have Squarespace or Wix</li>
+          </ul>
+        </article>
+        <article class="card wd-service">
+          <h3>Launch extras</h3>
+          <ul>
+            <li>A new domain</li>
+            <li>Google listing fixes</li>
+            <li>Printed table QR codes</li>
+            <li>A staff schedule page</li>
+            <li>An owner walkthrough</li>
+          </ul>
+        </article>
+        <article class="card wd-service">
+          <h3>Ongoing care</h3>
+          <ul>
+            <li>Ongoing updates and upgrades</li>
+            <li>Usually the same day or the next</li>
+            <li>Online reputation help for how you show up on Google</li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>

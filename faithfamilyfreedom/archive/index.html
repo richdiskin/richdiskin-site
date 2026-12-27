@@ -93,6 +93,7 @@
       </select>
     </label>
   </form>
+  <ul class="fff-cat-pills" aria-label="Filter by category"><li><a href="/faithfamilyfreedom/archive/" data-cat="">All stories</a></li><li><a href="/faithfamilyfreedom/archive/?category=Charlie%20Kirk%20Reflection" data-cat="Charlie Kirk Reflection">Charlie Kirk Reflection</a></li><li><a href="/faithfamilyfreedom/archive/?category=Faith%20on%20Campus" data-cat="Faith on Campus">Faith on Campus</a></li><li><a href="/faithfamilyfreedom/archive/?category=Faith%2C%20Family%20and%20Freedom" data-cat="Faith, Family and Freedom">Faith, Family and Freedom</a></li><li><a href="/faithfamilyfreedom/archive/?category=Family" data-cat="Family">Family</a></li><li><a href="/faithfamilyfreedom/archive/?category=Religious%20Liberty" data-cat="Religious Liberty">Religious Liberty</a></li><li><a href="/faithfamilyfreedom/archive/?category=Revival" data-cat="Revival">Revival</a></li><li><a href="/faithfamilyfreedom/archive/?category=The%20Church%20Worldwide" data-cat="The Church Worldwide">The Church Worldwide</a></li><li><a href="/faithfamilyfreedom/archive/?category=The%20Persecuted%20Church" data-cat="The Persecuted Church">The Persecuted Church</a></li><li><a href="/faithfamilyfreedom/archive/?category=Young%20Christian%20Leaders" data-cat="Young Christian Leaders">Young Christian Leaders</a></li></ul>
   <p class="fff-archive-hint" id="fff-archive-hint">Type two or more letters to search the full text of all 238 stories.</p>
   <p class="fff-archive-count" id="fff-archive-count">238 stories</p>
   <ul class="fff-archive-list" id="fff-archive-list">
@@ -1572,5 +1573,29 @@
 })();
 </script>
 <script src="/assets/fff-archive-search.js" defer></script>
+<script data-cat-pills-sync>
+(function(){
+  var pills=document.querySelector(".fff-cat-pills");
+  var cat=document.getElementById("fff-archive-cat");
+  if(!pills||!cat) return;
+  function mark(){
+    var want=cat.value||"";
+    [].forEach.call(pills.querySelectorAll("a"), function(a){
+      if((a.getAttribute("data-cat")||"")===want) a.setAttribute("aria-current","true");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  pills.addEventListener("click", function(e){
+    var a=e.target.closest("a");
+    if(!a) return;
+    e.preventDefault();
+    cat.value=a.getAttribute("data-cat")||"";
+    cat.dispatchEvent(new Event("change", {bubbles:true}));
+    mark();
+  });
+  cat.addEventListener("change", mark);
+  mark();
+})();
+</script>
 </body>
 </html>
