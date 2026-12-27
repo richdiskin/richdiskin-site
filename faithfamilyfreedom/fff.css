@@ -551,3 +551,140 @@ body.fff-archive-page h1 {
   background: #0e1422;
 }
 .rdn-colophon--dark { background: #090a0d; color: #c9c3b6; }
+
+/* ---------- Step 2: Ghost-inspired editorial magazine elevation (Dec 27, 2026). Same navy, gold, parchment, Cinzel + EB Garamond. ---------- */
+
+/* Lead feature: gold hairline frame, calmer editorial split */
+section.fnn-fff .fff-lead{
+  border:1px solid rgba(232,193,90,.34)!important;
+  background:linear-gradient(180deg,#1d263c 0%,#1a2236 100%)!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.28), inset 0 0 0 1px rgba(232,193,90,.06)!important;
+  overflow:hidden!important;
+}
+section.fnn-fff .fff-lead-body{gap:1.1rem!important}
+section.fnn-fff .fff-lead .fff-kicker{color:#E8C15A!important;letter-spacing:.18em!important}
+section.fnn-fff .fff-lead h3 a:hover,section.fnn-fff .fff-lead h3 a:focus-visible{color:#E8C15A!important}
+@media (min-width:64rem){
+  section.fnn-fff .fff-lead{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)!important}
+  section.fnn-fff .fff-lead > .fff-lead-body{padding:3rem 3.25rem!important;gap:1.25rem!important}
+  section.fnn-fff .fff-lead h3{font-size:2.75rem!important;line-height:1.18!important}
+}
+
+/* Prayer: contemplative panel with thin gold rules and a small cross */
+section.fnn-fff .fff-prayer{
+  position:relative!important;
+  margin:2rem auto 0!important;
+  padding:2.1rem 1.5rem 1.9rem!important;
+  border:0 none!important;
+  border-top:1px solid rgba(232,193,90,.45)!important;
+  border-bottom:1px solid rgba(232,193,90,.45)!important;
+  background:linear-gradient(180deg,rgba(28,36,56,.0),rgba(28,36,56,.55) 30%,rgba(28,36,56,.55) 70%,rgba(28,36,56,0))!important;
+  text-align:center!important;
+}
+section.fnn-fff .fff-prayer::before{
+  content:""!important;
+  display:block!important;
+  width:14px!important;height:22px!important;
+  margin:0 auto .8rem!important;
+  background:
+    linear-gradient(#E8C15A,#E8C15A) 50% 0/1px 100% no-repeat,
+    linear-gradient(#E8C15A,#E8C15A) 0 32%/100% 1px no-repeat;
+}
+section.fnn-fff .fff-prayer .fff-kicker{color:#E8C15A!important;letter-spacing:.22em!important;text-align:center!important}
+section.fnn-fff .fff-prayer p.fff-prayer-text{margin:.6rem auto 0!important;max-width:42rem!important;text-align:center!important;font-size:1.35rem!important;line-height:1.45!important}
+
+/* More stories: magazine grid with hairline cards, aligned footers, hover lift */
+section.fnn-fff .fff-also{margin-top:3rem!important}
+section.fnn-fff .fff-also > h2{
+  display:flex!important;align-items:center!important;gap:1rem!important;
+  font-family:var(--fff-display)!important;font-weight:500!important;
+  font-size:.85rem!important;letter-spacing:.22em!important;text-transform:uppercase!important;
+  color:#E8C15A!important;margin:0!important;
+}
+section.fnn-fff .fff-also > h2::after{content:""!important;flex:1 1 auto!important;height:1px!important;background:linear-gradient(90deg,rgba(232,193,90,.5),rgba(232,193,90,0))!important}
+section.fnn-fff .fff-grid{gap:1.25rem!important;margin-top:1.25rem!important}
+section.fnn-fff .fff-grid > li{display:flex!important}
+section.fnn-fff .fff-card{
+  width:100%!important;
+  border:1px solid rgba(232,193,90,.18)!important;
+  background:#1a2236!important;
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease!important;
+}
+section.fnn-fff .fff-card-body{gap:.7rem!important;padding:1.4rem 1.4rem 1.25rem!important;border-top:2px solid rgba(232,193,90,.0)!important}
+section.fnn-fff .fff-card .fff-kicker{color:#E8C15A!important;letter-spacing:.18em!important;font-size:.7rem!important}
+section.fnn-fff .fff-card h3 a:hover,section.fnn-fff .fff-card h3 a:focus-visible{color:#E8C15A!important}
+section.fnn-fff .fff-card a.fff-go{margin-top:auto!important}
+@media (hover:hover){
+  section.fnn-fff .fff-card:hover{transform:translateY(-3px)!important;border-color:rgba(232,193,90,.55)!important;box-shadow:0 14px 34px rgba(0,0,0,.32)!important}
+}
+@media (prefers-reduced-motion:reduce){section.fnn-fff .fff-card{transition:none!important}}
+@media (min-width:48rem){
+  section.fnn-fff .fff-grid{gap:1.5rem!important}
+  section.fnn-fff .fff-card-body{padding:1.75rem 1.75rem 1.5rem!important}
+}
+
+/* Archive: category pills + editorial card rhythm */
+.fff-cat-pills{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 0;padding:0;list-style:none}
+.fff-cat-pills a{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 .95rem;
+  border:1px solid rgba(232,193,90,.38);border-radius:999px;
+  font-family:"Cinzel","Times New Roman",serif;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  color:#f4efe4;text-decoration:none;background:rgba(28,36,56,.6);
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.fff-cat-pills a:hover,.fff-cat-pills a:focus-visible{border-color:#e8c15a;color:#e8c15a}
+.fff-cat-pills a[aria-current="true"]{background:#e8c15a;border-color:#e8c15a;color:#141b2e}
+body.fff-archive-page .fff-archive-tools{padding:1rem;border:1px solid #33405c;background:#182036;margin-top:1.4rem}
+.fff-archive-list{gap:1rem!important}
+.fff-archive-card{
+  position:relative;
+  height:100%;
+  padding:1.15rem 1.25rem 1.2rem 1.4rem!important;
+  border:1px solid rgba(232,193,90,.18)!important;
+  background:#1a2236!important;
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.fff-archive-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:rgba(232,193,90,.0);transition:background .25s ease}
+.fff-archive-list li{display:flex}
+.fff-archive-list li[hidden]{display:none}
+.fff-archive-card .fff-archive-meta{color:#e8c15a}
+.fff-archive-card .fff-archive-meta span:first-child{letter-spacing:.16em;text-transform:uppercase}
+@media (hover:hover){
+  .fff-archive-card:hover{transform:translateY(-2px);border-color:rgba(232,193,90,.55)!important;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+  .fff-archive-card:hover::before{background:#e8c15a}
+}
+.fff-search-results li{display:flex}
+.fff-search-results .fff-archive-card{width:100%}
+
+/* Vow renewal: cherished standalone family tribute */
+body.fff-vow-page .fff-article{max-width:48rem;padding-top:2.4rem}
+body.fff-vow-page .fff-article-kicker{text-align:center;letter-spacing:.24em}
+body.fff-vow-page .fff-article-orn{justify-content:center}
+body.fff-vow-page .fff-story h1{text-align:center;text-wrap:balance}
+body.fff-vow-page .fff-story .deck{text-align:center;max-width:38rem;margin-left:auto;margin-right:auto}
+body.fff-vow-page .fff-story .by{text-align:center}
+body.fff-vow-page .fff-read-tools{justify-content:center}
+body.fff-vow-page .fff-story .vid,
+body.fff-vow-page .fff-story .fff-vow-photo{
+  margin-top:2rem;
+  padding:10px;
+  border:1px solid rgba(232,193,90,.38);
+  background:#101624;
+  box-shadow:0 18px 44px rgba(0,0,0,.35);
+}
+body.fff-vow-page .fff-story .fff-vow-photo figcaption{padding:0 4px 2px;text-align:center;font-style:italic}
+body.fff-vow-page .fff-story .verse{text-align:center;margin-top:2rem}
+body.fff-vow-page .fff-story .pray{
+  margin-top:2.2rem;
+  padding:1.6rem 1.5rem;
+  border-left:0;
+  border-top:1px solid rgba(232,193,90,.45);
+  border-bottom:1px solid rgba(232,193,90,.45);
+  background:transparent;
+  text-align:center;
+}
+body.fff-vow-page .fff-story .pray .k{letter-spacing:.22em;text-transform:uppercase;font-family:"Cinzel","Times New Roman",serif}
+body.fff-vow-page .fff-story .pray p{font-size:1.35rem}
+body.fff-vow-page .fff-share{justify-content:center}
+body.fff-vow-page.fff-read-light .fff-story .vid,
+body.fff-vow-page.fff-read-light .fff-story .fff-vow-photo{background:#efe6d2;border-color:rgba(111,84,22,.4);box-shadow:0 12px 30px rgba(80,60,20,.12)}
