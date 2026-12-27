@@ -9,3 +9,11 @@ favicon.svg
 
 fnn-share.png
   1200x630 share card for /fnn/. Official FNN wordmark (letters and cyan bar) from the FNN stories site favicon.svg. Type in Jost and Cormorant Garamond (SIL Open Font License). Colors match /fnn/ and rich-diskin-share.png.
+
+webdev-after.png (Before/After slider on /webdevelopment/, "After" side)
+  Dish photo: "Mahi-mahi with salsa and pickled garlic, on peas and corn, with olive oil and black pepper - Massachusetts" by Daderot, via Wikimedia Commons, CC0 1.0 (public domain dedication). No attribution required.
+  https://commons.wikimedia.org/wiki/File:Mahi-mahi_with_salsa_and_pickled_garlic,_on_peas_and_corn,_with_olive_oil_and_black_pepper_-_Massachusetts.jpg
+  Placed inside a sample restaurant website mockup rendered for the slider. Sample mockups, not a client site.
+
+webdev-before.png (Before/After slider on /webdevelopment/, "Before" side)
+  Sample dated-website mockup rendered for the slider. Sample mockups, not a client site.

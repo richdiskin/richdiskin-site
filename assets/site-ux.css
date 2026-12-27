@@ -250,9 +250,15 @@ body.fff-read-light .fff-photo-link { color: #6f5416 !important; }
 .wd-compare-fallback figure { margin: 0; }
 .wd-compare-fallback img { display: block; width: 100%; height: auto; border-radius: 6px; }
 .wd-compare-fallback figcaption { margin-top: 8px; color: var(--ink2, #d8d3c8); font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; }
+.wd-compare-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 10px;
+}
+.wd-stack-label { display: none; }
 .wd-tag {
-  position: absolute;
-  top: 12px;
+  display: inline-block;
   z-index: 3;
   padding: 6px 12px;
   border-radius: 6px;
@@ -266,13 +272,9 @@ body.fff-read-light .fff-photo-link { color: #6f5416 !important; }
   text-transform: uppercase;
   pointer-events: none;
 }
-.wd-tag-before { left: 12px; }
-.wd-tag-after { right: 12px; }
 .wd-compare-note { margin: 14px 0 0; color: var(--ink3, rgba(216, 211, 200, 0.8)); font-size: 14px; }
 @media (max-width: 600px) {
-  .wd-tag { top: 8px; padding: 4px 8px; font-size: 10px; letter-spacing: 0.16em; }
-  .wd-tag-before { left: 8px; }
-  .wd-tag-after { right: 8px; }
+  .wd-tag { padding: 4px 8px; font-size: 10px; letter-spacing: 0.16em; }
 }
 
 /* Faith Family Freedom index: browse / search / RSS actions */
@@ -290,6 +292,24 @@ section.fnn-fff .fff-live-actions a.fff-live { margin-top: 0 !important; }
 
 /* Stacked fallback labels sit on each image */
 .wd-compare img-comparison-slider:not(:defined) { position: relative; }
-.wd-compare-frame:has(img-comparison-slider:not(:defined)) .wd-tag-after { top: auto; bottom: 12px; }
 .wd-compare .wd-compare-handle { display: block; width: 48px; height: 48px; line-height: 0; filter: drop-shadow(0 2px 6px rgba(0,0,0,.55)); }
 .wd-compare .wd-compare-handle svg { display: block; width: 48px; height: 48px; }
+
+/* No JavaScript: hide the slider-side labels and label each stacked image above it */
+.wd-compare-frame:has(img-comparison-slider:not(:defined)) { padding: 14px; }
+img-comparison-slider:not(:defined) .wd-stack-label {
+  display: inline-block;
+  justify-self: start;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(232, 193, 90, 0.6);
+  color: #f7f4ee;
+  font-family: var(--sans, Jost, sans-serif);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.wd-compare:has(img-comparison-slider:not(:defined)) .wd-compare-labels { display: none; }
+
+/* No JavaScript: the drag handle has nothing to drag, so hide it in the stacked fallback */
+img-comparison-slider:not(:defined) .wd-compare-handle { display: none; }

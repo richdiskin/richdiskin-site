@@ -449,14 +449,15 @@ h1,h2,h3,.name{color:#F7F4EE}
     <div class="wrap">
       <h2 class="label" id="compare-label">See the difference</h2>
       <p class="wd-compare-lead">Drag the gold handle to compare a dated local-business website with a modern, mobile-friendly redesign. Sample mockups, not a client site.</p>
+      <div class="wd-compare-labels" aria-hidden="true"><span class="wd-tag wd-tag-before" aria-hidden="true">Before</span><span class="wd-tag wd-tag-after" aria-hidden="true">After</span></div>
       <div class="wd-compare-frame">
         <img-comparison-slider class="wd-compare-slider" aria-label="Before and after comparison. Use the left and right arrow keys to move the divider.">
+          <span class="wd-stack-label wd-stack-before" aria-hidden="true">Before</span>
           <img slot="first" src="/assets/webdev-before.png" width="2400" height="1600" alt="Before: a dated local restaurant website with a navy banner, gray side menus, a visitor counter, and a page-under-construction notice." loading="lazy" decoding="async">
+          <span class="wd-stack-label wd-stack-after" aria-hidden="true">After</span>
           <img slot="second" src="/assets/webdev-after.png" width="2400" height="1600" alt="After: a modern, mobile-friendly restaurant website with a dark background, large headline, gold buttons, and clear menu cards." loading="lazy" decoding="async">
           <div slot="handle" class="wd-compare-handle" aria-hidden="true"><svg viewBox="0 0 48 48" width="48" height="48"><circle cx="24" cy="24" r="21" fill="#E8C15A" stroke="#090A0D" stroke-width="2"/><path d="M20 16l-7 8 7 8M28 16l7 8-7 8" fill="none" stroke="#090A0D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         </img-comparison-slider>
-        <span class="wd-tag wd-tag-before" aria-hidden="true">Before</span>
-        <span class="wd-tag wd-tag-after" aria-hidden="true">After</span>
       </div>
       <p class="wd-compare-note">Drag left or right, or tap the slider and use the arrow keys.</p>
     </div>
