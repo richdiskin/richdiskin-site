@@ -313,3 +313,5 @@ img-comparison-slider:not(:defined) .wd-stack-label {
 
 /* No JavaScript: the drag handle has nothing to drag, so hide it in the stacked fallback */
 img-comparison-slider:not(:defined) .wd-compare-handle { display: none; }
+
+#fff-archive-list[hidden], #fff-search-results[hidden] { display: none !important; }
