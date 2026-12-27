@@ -329,7 +329,6 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
   font-weight: 700;
   border-bottom-color: var(--rdn-accent);
 }
-.rdn-brand-mog { text-transform: none; }
 .rdn-switcher__credit {
   margin: 2px 0 0;
   font-size: 13px;
@@ -370,6 +369,7 @@ h1,h2,h3,.name{color:#F7F4EE}
 <style>
 .rdn-colophon{margin:0;padding:0 1rem .85rem;text-align:center;font-size:.75rem;line-height:1.4;letter-spacing:.04em;color:#c9c3b6;background:#090a0d}
 </style>
+<link rel="stylesheet" href="/assets/site-ux.css">
 </head>
 <body class="gold">
 <span id="top"></span>
@@ -405,7 +405,7 @@ h1,h2,h3,.name{color:#F7F4EE}
   </div>
 </header>
 
-<main id="main">
+<main id="main" data-pagefind-body><span hidden data-pagefind-filter="section">page</span>
   <section class="hero" aria-label="Introduction">
     <div class="hero-bg" aria-hidden="true"><img src="/assets/webdesign.jpg" alt="" width="1280" height="720" fetchpriority="high"></div>
     <div class="hero-inner">
@@ -442,6 +442,23 @@ h1,h2,h3,.name{color:#F7F4EE}
           <p>Go live, and never feel left behind again!</p>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <section id="see-the-difference" class="section section-alt wd-compare" aria-labelledby="compare-label">
+    <div class="wrap">
+      <h2 class="label" id="compare-label">See the difference</h2>
+      <p class="wd-compare-lead">Drag the gold handle to compare a dated local-business website with a modern, mobile-friendly redesign. Sample mockups, not a client site.</p>
+      <div class="wd-compare-frame">
+        <img-comparison-slider class="wd-compare-slider" aria-label="Before and after comparison. Use the left and right arrow keys to move the divider.">
+          <img slot="first" src="/assets/webdev-before.png" width="2400" height="1600" alt="Before: a dated local restaurant website with a navy banner, gray side menus, a visitor counter, and a page-under-construction notice." loading="lazy" decoding="async">
+          <img slot="second" src="/assets/webdev-after.png" width="2400" height="1600" alt="After: a modern, mobile-friendly restaurant website with a dark background, large headline, gold buttons, and clear menu cards." loading="lazy" decoding="async">
+          <div slot="handle" class="wd-compare-handle" aria-hidden="true"><svg viewBox="0 0 48 48" width="48" height="48"><circle cx="24" cy="24" r="21" fill="#E8C15A" stroke="#090A0D" stroke-width="2"/><path d="M20 16l-7 8 7 8M28 16l7 8-7 8" fill="none" stroke="#090A0D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </img-comparison-slider>
+        <span class="wd-tag wd-tag-before" aria-hidden="true">Before</span>
+        <span class="wd-tag wd-tag-after" aria-hidden="true">After</span>
+      </div>
+      <p class="wd-compare-note">Drag left or right, or tap the slider and use the arrow keys.</p>
     </div>
   </section>
 
@@ -573,7 +590,6 @@ h1,h2,h3,.name{color:#F7F4EE}
     <ul class="rdn-switcher__list">
       <li><a href="https://www.thecoverwindow.com/">The Cover Window</a></li>
       <li><a href="https://www.fnnfakenewsnetwork.com/">FNN Fake News Network</a></li>
-      <li><a href="https://stories.fnnfakenewsnetwork.com/mogazine/"><span class="rdn-brand-mog">The MOGazine</span></a></li>
       <li><a href="https://www.richdiskin.com/" aria-current="page">RichDiskin.com</a></li>
       <li><a href="https://www.richdiskin.com/faithfamilyfreedom/">Faith Family Freedom</a></li>
     </ul>
@@ -676,5 +692,6 @@ h1,h2,h3,.name{color:#F7F4EE}
   }
 })();
 </script>
+<script src="/assets/vendor/img-comparison-slider/img-comparison-slider.js" defer></script>
 </body>
 </html>

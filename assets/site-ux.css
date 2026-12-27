@@ -1,0 +1,295 @@
+/* richdiskin.com — Step 1 open-source UX features (Dec 27, 2026).
+   Smooth page transitions, Faith Family Freedom reading comforts, share bar,
+   archive full-text search styling, and the /webdevelopment/ Before/After slider.
+   Loaded after each page's own styles. Nothing here changes the approved look
+   until a visitor uses a control. */
+
+/* ---------- Smooth app-like page transitions (native View Transitions) ---------- */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+
+/* ---------- Faith Family Freedom story pages: reading comforts ---------- */
+.fff-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 60;
+  pointer-events: none;
+  background: transparent;
+}
+.fff-progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: #e8c15a;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+.fff-read-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.6rem;
+  margin: 1rem 0 0;
+}
+.fff-read-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #33405c;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.fff-read-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.8rem;
+  border: 0;
+  background: transparent;
+  color: #e8c15a;
+  font-family: "EB Garamond", Palatino, serif;
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.fff-read-group .fff-read-btn + .fff-read-btn { border-left: 1px solid #33405c; }
+.fff-read-btn.fff-read-mode {
+  border: 1px solid #33405c;
+  border-radius: 6px;
+  font-family: "Cinzel", "Times New Roman", serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.fff-read-btn:hover,
+.fff-read-btn:focus-visible { background: rgba(232, 193, 90, 0.14); outline: none; }
+.fff-read-btn:focus-visible { box-shadow: inset 0 0 0 2px #e8c15a; }
+.fff-read-btn[disabled] { opacity: 0.45; cursor: default; }
+.fff-read-btn .fff-a-small { font-size: 0.85rem; }
+.fff-read-btn .fff-a-large { font-size: 1.3rem; }
+.fff-readtime { white-space: nowrap; }
+
+/* Text size steps (article text only) */
+body.fff-article-page[data-read-size="1"] .fff-story .deck,
+body.fff-article-page[data-read-size="1"] .fff-story .verse,
+body.fff-article-page[data-read-size="1"] .fff-story .body p,
+body.fff-article-page[data-read-size="1"] .fff-story blockquote.pq,
+body.fff-article-page[data-read-size="1"] .fff-story blockquote.scripture p,
+body.fff-article-page[data-read-size="1"] .fff-story .pray p { font-size: 1.36rem; }
+body.fff-article-page[data-read-size="2"] .fff-story .deck,
+body.fff-article-page[data-read-size="2"] .fff-story .verse,
+body.fff-article-page[data-read-size="2"] .fff-story .body p,
+body.fff-article-page[data-read-size="2"] .fff-story blockquote.pq,
+body.fff-article-page[data-read-size="2"] .fff-story blockquote.scripture p,
+body.fff-article-page[data-read-size="2"] .fff-story .pray p { font-size: 1.52rem; }
+body.fff-article-page[data-read-size="3"] .fff-story .deck,
+body.fff-article-page[data-read-size="3"] .fff-story .verse,
+body.fff-article-page[data-read-size="3"] .fff-story .body p,
+body.fff-article-page[data-read-size="3"] .fff-story blockquote.pq,
+body.fff-article-page[data-read-size="3"] .fff-story blockquote.scripture p,
+body.fff-article-page[data-read-size="3"] .fff-story .pray p { font-size: 1.7rem; }
+body.fff-article-page[data-read-size="-1"] .fff-story .body p { font-size: 1.1rem; }
+
+/* Warm parchment light reading mode (story pages only; footer stays as approved) */
+body.fff-article-page.fff-read-light { background: #f7f1e3; color: #1f2433; }
+body.fff-article-page.fff-read-light .fff-article-bar { background: #efe6d2; border-bottom-color: #d9ccb0; }
+body.fff-article-page.fff-read-light .fff-article-nav { color: #6f5416; }
+body.fff-article-page.fff-read-light .fff-article-nav a { color: #1f2433; }
+body.fff-article-page.fff-read-light .fff-article-nav a:hover,
+body.fff-article-page.fff-read-light .fff-article-nav a:focus-visible { color: #6f5416; border-bottom-color: #6f5416; }
+body.fff-article-page.fff-read-light .fff-article-orn { color: #8a6a1f; }
+body.fff-article-page.fff-read-light .fff-article-orn span { background: #8a6a1f; }
+body.fff-article-page.fff-read-light .fff-article-kicker,
+body.fff-article-page.fff-read-light .fff-story .k,
+body.fff-article-page.fff-read-light .fff-story .body h2,
+body.fff-article-page.fff-read-light .fff-story .sport-label,
+body.fff-article-page.fff-read-light .fff-story .receipts h2,
+body.fff-article-page.fff-read-light .fff-story blockquote.scripture cite { color: #7a5c14; }
+body.fff-article-page.fff-read-light .fff-story h1 { color: #161a26; }
+body.fff-article-page.fff-read-light .fff-story .deck,
+body.fff-article-page.fff-read-light .fff-story .by,
+body.fff-article-page.fff-read-light .fff-story .times,
+body.fff-article-page.fff-read-light .fff-story figcaption,
+body.fff-article-page.fff-read-light .fff-story .receipts .dt,
+body.fff-article-page.fff-read-light .fff-story .receipts .lb,
+body.fff-article-page.fff-read-light .fff-story .related a.card .dk,
+body.fff-article-page.fff-read-light .fff-article-back { color: #4a463c; }
+body.fff-article-page.fff-read-light .fff-story .verse,
+body.fff-article-page.fff-read-light .fff-story .verse cite { color: #7a2e3a; }
+body.fff-article-page.fff-read-light .fff-story blockquote.pq,
+body.fff-article-page.fff-read-light .fff-story blockquote.scripture { color: #1f2433; border-left-color: #8a6a1f; }
+body.fff-article-page.fff-read-light .fff-story .pray { background: #efe6d2; border-left-color: #8a6a1f; }
+body.fff-article-page.fff-read-light .fff-story .pray .k { color: #7a5c14; }
+body.fff-article-page.fff-read-light .fff-story .receipts { border-top-color: #d9ccb0; }
+body.fff-article-page.fff-read-light .fff-story .receipts a,
+body.fff-article-page.fff-read-light .fff-story figcaption a,
+body.fff-article-page.fff-read-light .fff-story .sec.sports a,
+body.fff-article-page.fff-read-light .fff-story .related a.card .go,
+body.fff-article-page.fff-read-light .fff-article-back a,
+body.fff-article-page.fff-read-light .fff-story .body a { color: #6f5416; }
+body.fff-article-page.fff-read-light .fff-story .related a.card { background: #efe6d2; border-color: #d9ccb0; color: #1f2433; }
+body.fff-article-page.fff-read-light .fff-share-btn,
+body.fff-article-page.fff-read-light .fff-read-btn { color: #6f5416; border-color: rgba(111, 84, 22, 0.55); }
+body.fff-article-page.fff-read-light .fff-read-group { border-color: rgba(111, 84, 22, 0.55); }
+body.fff-article-page.fff-read-light .fff-read-group .fff-read-btn + .fff-read-btn { border-left-color: rgba(111, 84, 22, 0.55); }
+body.fff-article-page.fff-read-light .fff-share-btn:hover,
+body.fff-article-page.fff-read-light .fff-share-btn:focus-visible { background: #6f5416; color: #f7f1e3; }
+body.fff-article-page.fff-read-light .fff-progress span { background: #9a7720; }
+body.fff-article-page.fff-read-light .fff-photo-link { border-color: #d9ccb0; }
+
+/* Back to top pill */
+.fff-top {
+  position: fixed;
+  left: max(14px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 55;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid rgba(232, 193, 90, 0.72);
+  border-radius: 999px;
+  background: #101624;
+  color: #e8c15a;
+  font-family: "Cinzel", "Times New Roman", serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.fff-top.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+.fff-top:focus-visible { outline: 2px solid #e8c15a; outline-offset: 2px; }
+body.fff-read-light .fff-top { background: #f7f1e3; color: #6f5416; border-color: rgba(111, 84, 22, 0.6); }
+@media (prefers-reduced-motion: reduce) { .fff-top { transition: none; } }
+
+/* Share / Copy link bar */
+.fff-share-btn { cursor: pointer; font-family: inherit; background: transparent; }
+button.fff-share-btn { font-size: 1.05rem; line-height: 1.2; }
+.fff-share-status {
+  flex-basis: 100%;
+  margin: 0;
+  min-height: 1.2em;
+  color: #c8bfb0;
+  font-size: 0.95rem;
+}
+.fff-share-status:empty { display: none; }
+body.fff-read-light .fff-share-status { color: #4a463c; }
+
+/* Tap-to-zoom photos */
+.fff-zoom { display: block; cursor: zoom-in; text-decoration: none; }
+.fff-zoom:focus-visible { outline: 2px solid #e8c15a; outline-offset: 3px; }
+.fff-photo-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.4rem;
+  color: #e8c15a !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 1rem;
+}
+body.fff-read-light .fff-photo-link { color: #6f5416 !important; }
+.pswp { --pswp-bg: #070a12; }
+.pswp .pswp__bg { opacity: 1 !important; background: #070a12; }
+
+/* ---------- Faith Family Freedom archive: full-width controls + instant search ---------- */
+.fff-archive-tools label { flex: 1 1 18rem; min-width: 0; }
+.fff-archive-tools input,
+.fff-archive-tools select { width: 100%; box-sizing: border-box; min-width: 0; }
+.fff-archive-hint { margin: 0.45rem 0 0; color: #c8bfb0; font-size: 1rem; }
+.fff-search-results { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.8rem; }
+.fff-search-results[hidden] { display: none; }
+.fff-search-results .fff-archive-card mark {
+  background: rgba(232, 193, 90, 0.28);
+  color: #f7f1e3;
+  padding: 0 0.1em;
+  border-radius: 2px;
+}
+@media (min-width: 48rem) {
+  .fff-search-results { grid-template-columns: 1fr 1fr; }
+}
+.fff-nav-rss { margin-left: auto; }
+
+/* ---------- /webdevelopment/ Before & After slider ---------- */
+.wd-compare .wd-compare-lead { max-width: 44rem; margin: -8px 0 28px; color: var(--ink2, #d8d3c8); font-size: 17px; line-height: 1.6; }
+.wd-compare-frame {
+  position: relative;
+  border: 1px solid rgba(232, 193, 90, 0.38);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #111318;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.wd-compare img-comparison-slider {
+  display: block;
+  width: 100%;
+  --divider-width: 2px;
+  --divider-color: #e8c15a;
+  --default-handle-width: 52px;
+  --default-handle-color: #e8c15a;
+  outline: none;
+}
+.wd-compare img-comparison-slider:focus,
+.wd-compare img-comparison-slider:focus-visible { box-shadow: inset 0 0 0 3px rgba(232, 193, 90, 0.8); }
+.wd-compare img-comparison-slider img { display: block; width: 100%; height: auto; }
+.wd-compare-fallback { display: grid; gap: 18px; padding: 18px; }
+.wd-compare-fallback figure { margin: 0; }
+.wd-compare-fallback img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.wd-compare-fallback figcaption { margin-top: 8px; color: var(--ink2, #d8d3c8); font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; }
+.wd-tag {
+  position: absolute;
+  top: 12px;
+  z-index: 3;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(9, 10, 13, 0.82);
+  border: 1px solid rgba(232, 193, 90, 0.6);
+  color: #f7f4ee;
+  font-family: var(--sans, Jost, sans-serif);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.wd-tag-before { left: 12px; }
+.wd-tag-after { right: 12px; }
+.wd-compare-note { margin: 14px 0 0; color: var(--ink3, rgba(216, 211, 200, 0.8)); font-size: 14px; }
+@media (max-width: 600px) {
+  .wd-tag { top: 8px; padding: 4px 8px; font-size: 10px; letter-spacing: 0.16em; }
+  .wd-tag-before { left: 8px; }
+  .wd-tag-after { right: 8px; }
+}
+
+/* Faith Family Freedom index: browse / search / RSS actions */
+section.fnn-fff .fff-live-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1rem; }
+section.fnn-fff .fff-live-actions a.fff-live { margin-top: 0 !important; }
+
+/* No-JavaScript fallback: show the Before and After images stacked, each with its label */
+.wd-compare img-comparison-slider:not(:defined) { display: grid; gap: 14px; }
+.wd-compare img-comparison-slider:not(:defined) img { border-radius: 6px; }
+
+.wd-compare img-comparison-slider:not(:defined) img[slot="first"]::after { content: ""; }
+
+/* Archive RSS nav link: comfortable tap width */
+.fff-article-nav a.fff-nav-rss { min-width: 44px; justify-content: flex-end; }
+
+/* Stacked fallback labels sit on each image */
+.wd-compare img-comparison-slider:not(:defined) { position: relative; }
+.wd-compare-frame:has(img-comparison-slider:not(:defined)) .wd-tag-after { top: auto; bottom: 12px; }
+.wd-compare .wd-compare-handle { display: block; width: 48px; height: 48px; line-height: 0; filter: drop-shadow(0 2px 6px rgba(0,0,0,.55)); }
+.wd-compare .wd-compare-handle svg { display: block; width: 48px; height: 48px; }
