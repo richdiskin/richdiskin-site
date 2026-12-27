@@ -42,7 +42,7 @@ button,input,textarea{font:inherit;color:inherit}
 .phone-nowrap{white-space:nowrap}
 
 /* Skip */
-.skip{position:absolute;left:var(--pad);top:12px;z-index:80;padding:10px 16px;border:1px solid var(--gold);background:var(--bg);color:var(--gold);font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;transform:translateY(-200%);transition:transform .3s ease}
+.skip{position:absolute;left:var(--pad);top:12px;z-index:80;padding:10px 16px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;border:1px solid var(--gold);background:var(--bg);color:var(--gold);font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;transform:translateY(-200%);transition:transform .3s ease}
 .skip:focus{transform:none;outline:1px solid var(--gold);outline-offset:4px}
 
 /* Buttons — match home */
@@ -61,9 +61,9 @@ button,input,textarea{font:inherit;color:inherit}
 /* Header */
 .site-header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.2) blur(12px);-webkit-backdrop-filter:saturate(1.2) blur(12px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
-.brand{font-family:var(--serif);font-weight:400;font-size:26px;letter-spacing:-.01em;line-height:1;color:var(--ink);flex-shrink:0}
+.brand{font-family:var(--serif);font-weight:400;font-size:26px;letter-spacing:-.01em;line-height:1;color:var(--ink);flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
 .nav-desktop{display:none;align-items:center;gap:clamp(18px,2.2vw,32px)}
-.nav-desktop a,.nav-panel a{font-size:12px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);min-height:44px;display:inline-flex;align-items:center;transition:color .3s ease}
+.nav-desktop a,.nav-panel a{font-size:12px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;transition:color .3s ease}
 .nav-desktop a:hover,.nav-panel a:hover{color:var(--ink)}
 .bar-end{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .bar-end .btn{min-height:44px;padding:0 18px}
@@ -133,8 +133,8 @@ button,input,textarea{font:inherit;color:inherit}
 @media (min-width:900px){.price-grid{grid-template-columns:1fr 1fr 1fr}}
 .price-card{display:flex;flex-direction:column;min-width:0}
 .price-card.featured{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
-.badge{display:inline-flex;align-items:center;min-height:28px;margin-bottom:14px;padding:0 10px;background:var(--gold);color:var(--on-gold);
-  font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase}
+.badge,.card p.badge{display:inline-flex;align-items:center;min-height:28px;margin-bottom:14px;padding:0 10px;background:#D4B67A;color:#0A0A0A;
+  font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .badge-slot{display:block;height:28px;margin-bottom:14px}
 .price{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4vw,52px);letter-spacing:-.02em;color:#fff;margin-top:10px;line-height:1}
 .price-card .btn{margin-top:auto;width:100%}
@@ -146,7 +146,7 @@ button,input,textarea{font:inherit;color:inherit}
 .faq-list{border-top:1px solid var(--line)}
 .faq-item{border-bottom:1px solid var(--line)}
 .faq-item h3{font-size:inherit;font-weight:inherit}
-.faq-btn{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:18px 0;background:transparent;border:0;text-align:left;cursor:pointer;
+.faq-btn{display:flex;width:100%;min-width:44px;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:18px 0;background:transparent;border:0;text-align:left;cursor:pointer;
   font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.2vw,26px);line-height:1.25;color:var(--ink)}
 .faq-btn:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
 .faq-btn svg{flex-shrink:0;width:20px;height:20px;color:var(--ink3);transition:transform .35s ease,color .35s ease}
@@ -177,10 +177,10 @@ textarea.field{min-height:120px;resize:vertical;line-height:1.5}
 /* Footer */
 footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area-inset-bottom))}
 .foot-nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:18px}
-.foot-nav a{display:inline-flex;align-items:center;min-height:44px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);transition:color .3s ease}
+.foot-nav a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);transition:color .3s ease}
 .foot-nav a:hover{color:var(--ink)}
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
-.foot a{display:inline-flex;align-items:center;min-height:44px;transition:color .3s ease}
+.foot a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;transition:color .3s ease}
 .foot a:hover{color:var(--ink)}
 .foot-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px}
 .dot{color:var(--gold-soft)}
@@ -205,6 +205,101 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
+}
+/* ---------- Shared footer ---------- */
+.site-foot{margin-top:18px;padding-top:8px;border-top:1px solid var(--line);justify-content:center;gap:0 14px;letter-spacing:.16em}
+.site-foot a{min-height:44px;min-width:44px;justify-content:center}
+.foot a:hover,.foot a:focus-visible,.foot-nav a:hover,.foot-nav a:focus-visible{color:var(--gold)}
+.foot a:focus-visible,.foot-nav a:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+
+/* ---------- Section 4: Rich Diskin Network footer switcher (drop-in CSS; font-family set to the page's existing font, no Inter) ---------- */
+.rdn-switcher {
+  --rdn-bg: #0A0A0A;
+  --rdn-border: rgba(212, 182, 122, 0.24);
+  --rdn-label: #D4B67A;
+  --rdn-ink: #E8E4DC;
+  --rdn-muted: #B7B1A6;
+  --rdn-accent: #D4B67A;
+  background: var(--rdn-bg);
+  border-top: 1px solid var(--rdn-border);
+  padding: 20px 16px 24px;
+  font-family: inherit;
+}
+.rdn-switcher--light {
+  --rdn-bg: #F6F5F1;
+  --rdn-border: rgba(17, 17, 17, 0.14);
+  --rdn-label: #5A5347;
+  --rdn-ink: #1A1A1A;
+  --rdn-muted: #4A4640;
+  --rdn-accent: #8B1E1E;
+}
+.rdn-switcher__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rdn-switcher__label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rdn-label);
+}
+.rdn-switcher__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+}
+.rdn-switcher__list a,
+.rdn-switcher__credit a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--rdn-ink);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.rdn-switcher__list a:hover,
+.rdn-switcher__list a:focus-visible,
+.rdn-switcher__credit a:hover,
+.rdn-switcher__credit a:focus-visible {
+  color: var(--rdn-accent);
+  border-bottom-color: var(--rdn-accent);
+  outline: none;
+}
+.rdn-switcher__list a:focus-visible,
+.rdn-switcher__credit a:focus-visible {
+  outline: 2px solid var(--rdn-accent);
+  outline-offset: 2px;
+}
+.rdn-switcher__list a[aria-current="page"] {
+  color: var(--rdn-accent);
+  font-weight: 700;
+  border-bottom-color: var(--rdn-accent);
+}
+.rdn-brand-mog { text-transform: none; }
+.rdn-switcher__credit {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--rdn-muted);
+}
+@media (min-width: 900px) {
+  .rdn-switcher__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .rdn-switcher__credit { margin: 0; white-space: nowrap; }
 }
 </style>
 <script data-goatcounter="https://richdiskin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -400,8 +495,30 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
         <a href="mailto:rich@richdiskin.com">rich@richdiskin.com</a>
       </p>
     </div>
+    <nav class="foot site-foot" aria-label="Rich Diskin sites">
+      <a href="https://www.richdiskin.com/">Created by Rich Diskin</a><span class="dot" aria-hidden="true">·</span>
+      <a href="/thecoverwindow/">The Cover Window</a><span class="dot" aria-hidden="true">·</span>
+      <a href="/fnn/">FNN Fake News Network</a><span class="dot" aria-hidden="true">·</span>
+      <a href="https://stories.fnnfakenewsnetwork.com/mogazine/" target="_blank" rel="noopener">The MOGazine</a><span class="dot" aria-hidden="true">·</span>
+      <a href="/faithfamilyfreedom/">Faith Family Freedom</a><span class="dot" aria-hidden="true">·</span>
+      <a href="/webdevelopment">Web Development</a>
+    </nav>
   </div>
 </footer>
+<nav class="rdn-switcher rdn-switcher--dark" aria-label="Rich Diskin Network">
+  <div class="rdn-switcher__inner">
+    <span class="rdn-switcher__label">Rich Diskin Network</span>
+    <ul class="rdn-switcher__list">
+      <li><a href="https://www.thecoverwindow.com/">The Cover Window</a></li>
+      <li><a href="https://www.fnnfakenewsnetwork.com/">FNN Fake News Network</a></li>
+      <li><a href="https://stories.fnnfakenewsnetwork.com/mogazine/"><span class="rdn-brand-mog">The MOGazine</span></a></li>
+      <li><a href="https://richdiskin.com/">RichDiskin.com</a></li>
+      <li><a href="https://richdiskin.com/faithfamilyfreedom">Faith Family Freedom</a></li>
+    </ul>
+    <p class="rdn-switcher__credit">Created by <a href="https://richdiskin.com/">Rich Diskin</a></p>
+  </div>
+</nav>
+
 
 <script>
 (function(){

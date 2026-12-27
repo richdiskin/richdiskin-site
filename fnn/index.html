@@ -182,6 +182,106 @@ footer{border-top:1px solid var(--line);padding:clamp(48px,6vw,72px) 0 calc(36px
   .foot-links a{text-align:center;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ---------- Hero visual band ---------- */
+.hero-band{position:relative;width:100%;aspect-ratio:16/9;max-height:560px;overflow:hidden;background:#050505;border-bottom:1px solid var(--line)}
+.hero-band img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero-band::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,.25) 0%,rgba(10,10,10,0) 40%,rgba(10,10,10,.85) 100%)}
+.hero-band .photo-credit{position:absolute;right:12px;bottom:10px;z-index:2;font-size:11px;letter-spacing:.08em;color:rgba(245,242,236,.78);padding:3px 7px;background:rgba(10,10,10,.62)}
+@media (min-width:900px){.hero-band{aspect-ratio:24/7}}
+.hero-inner{padding-top:clamp(40px,5vw,64px)}
+/* ---------- Shared footer ---------- */
+.foot a:hover,.foot a:focus-visible,.foot-links a:hover,.foot-links a:focus-visible{color:var(--gold)}
+.foot a:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+
+/* ---------- Section 4: Rich Diskin Network footer switcher (drop-in CSS; font-family set to the page's existing font, no Inter) ---------- */
+.rdn-switcher {
+  --rdn-bg: #0A0A0A;
+  --rdn-border: rgba(212, 182, 122, 0.24);
+  --rdn-label: #D4B67A;
+  --rdn-ink: #E8E4DC;
+  --rdn-muted: #B7B1A6;
+  --rdn-accent: #D4B67A;
+  background: var(--rdn-bg);
+  border-top: 1px solid var(--rdn-border);
+  padding: 20px 16px 24px;
+  font-family: inherit;
+}
+.rdn-switcher--light {
+  --rdn-bg: #F6F5F1;
+  --rdn-border: rgba(17, 17, 17, 0.14);
+  --rdn-label: #5A5347;
+  --rdn-ink: #1A1A1A;
+  --rdn-muted: #4A4640;
+  --rdn-accent: #8B1E1E;
+}
+.rdn-switcher__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rdn-switcher__label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rdn-label);
+}
+.rdn-switcher__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+}
+.rdn-switcher__list a,
+.rdn-switcher__credit a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--rdn-ink);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.rdn-switcher__list a:hover,
+.rdn-switcher__list a:focus-visible,
+.rdn-switcher__credit a:hover,
+.rdn-switcher__credit a:focus-visible {
+  color: var(--rdn-accent);
+  border-bottom-color: var(--rdn-accent);
+  outline: none;
+}
+.rdn-switcher__list a:focus-visible,
+.rdn-switcher__credit a:focus-visible {
+  outline: 2px solid var(--rdn-accent);
+  outline-offset: 2px;
+}
+.rdn-switcher__list a[aria-current="page"] {
+  color: var(--rdn-accent);
+  font-weight: 700;
+  border-bottom-color: var(--rdn-accent);
+}
+.rdn-brand-mog { text-transform: none; }
+.rdn-switcher__credit {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--rdn-muted);
+}
+@media (min-width: 900px) {
+  .rdn-switcher__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .rdn-switcher__credit { margin: 0; white-space: nowrap; }
+}
 </style>
 <script data-goatcounter="https://richdiskin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -194,6 +294,7 @@ footer{border-top:1px solid var(--line);padding:clamp(48px,6vw,72px) 0 calc(36px
 </div>
 
 <header class="hero">
+  <div class="hero-band"><img src="/assets/fnn-share.png" alt="FNN Fake News Network masthead: FNN, Fake News Network, News so real, it must be fake." width="1200" height="630" fetchpriority="high"><span class="photo-credit">Artwork: FNN Fake News Network</span></div>
   <div class="hero-inner">
     <div class="wrap">
       <div class="hero-copy">
@@ -207,7 +308,7 @@ footer{border-top:1px solid var(--line);padding:clamp(48px,6vw,72px) 0 calc(36px
           <p class="truth">Truth-seeking. God-loving. Spin-free.</p>
           <p class="lede">First-principles, no-spin news. What they said, when they said it, what happened, and the receipt.</p>
           <div class="actions">
-            <a class="btn solid" href="https://www.fnnfakenewsnetwork.com/" target="_blank" rel="noopener noreferrer">Read Fake News Network <span class="arrow" aria-hidden="true"></span></a>
+            <a class="btn solid" href="https://www.fnnfakenewsnetwork.com/" target="_blank" rel="noopener noreferrer">Read FNN Fake News Network <span class="arrow" aria-hidden="true"></span></a>
           </div>
         </div>
       </div>
@@ -241,8 +342,9 @@ footer{border-top:1px solid var(--line);padding:clamp(48px,6vw,72px) 0 calc(36px
 
         <a class="card" href="https://stories.fnnfakenewsnetwork.com/mogazine/" target="_blank" rel="noopener noreferrer">
           <div class="body">
-            <p class="kicker">Gossip &amp; Entertainment</p>
+            <p class="kicker">The MOGazine</p>
             <h3>The MOGazine</h3>
+            <p>The bold and the famous, under the brightest lights, with every story held to the record.</p>
             <p class="qualifier">Gossip must be true and real to the best of our knowledge.</p>
             <span class="card-arrow" aria-hidden="true"><span class="arrow"></span></span>
           </div>
@@ -312,16 +414,30 @@ footer{border-top:1px solid var(--line);padding:clamp(48px,6vw,72px) 0 calc(36px
     </div>
     <nav class="site-foot" aria-label="Site">
       <div class="foot">
-        <span>© 2026 Rich Diskin</span><span class="dot" aria-hidden="true">·</span>
-        <a href="/fnn/">FNN Fake News Network</a><span class="dot" aria-hidden="true">·</span>
-    <a href="https://stories.fnnfakenewsnetwork.com/mogazine/" target="_blank" rel="noopener">The MOGazine</a><span class="dot" aria-hidden="true">·</span>
+        <a href="https://www.richdiskin.com/">Created by Rich Diskin</a><span class="dot" aria-hidden="true">·</span>
         <a href="/thecoverwindow/">The Cover Window</a><span class="dot" aria-hidden="true">·</span>
+        <a href="/fnn/">FNN Fake News Network</a><span class="dot" aria-hidden="true">·</span>
+        <a href="https://stories.fnnfakenewsnetwork.com/mogazine/" target="_blank" rel="noopener">The MOGazine</a><span class="dot" aria-hidden="true">·</span>
         <a href="/faithfamilyfreedom/">Faith Family Freedom</a><span class="dot" aria-hidden="true">·</span>
         <a href="/webdevelopment">Web Development</a>
       </div>
     </nav>
   </div>
 </footer>
+<nav class="rdn-switcher rdn-switcher--dark" aria-label="Rich Diskin Network">
+  <div class="rdn-switcher__inner">
+    <span class="rdn-switcher__label">Rich Diskin Network</span>
+    <ul class="rdn-switcher__list">
+      <li><a href="https://www.thecoverwindow.com/">The Cover Window</a></li>
+      <li><a href="https://www.fnnfakenewsnetwork.com/" aria-current="page">FNN Fake News Network</a></li>
+      <li><a href="https://stories.fnnfakenewsnetwork.com/mogazine/"><span class="rdn-brand-mog">The MOGazine</span></a></li>
+      <li><a href="https://richdiskin.com/">RichDiskin.com</a></li>
+      <li><a href="https://richdiskin.com/faithfamilyfreedom">Faith Family Freedom</a></li>
+    </ul>
+    <p class="rdn-switcher__credit">Created by <a href="https://richdiskin.com/">Rich Diskin</a></p>
+  </div>
+</nav>
+
 <script src="/assets/fnn-latest.js"></script>
 </body>
 </html>

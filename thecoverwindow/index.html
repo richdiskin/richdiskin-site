@@ -208,6 +208,108 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
 .now-links .link{text-transform:none;letter-spacing:.04em}
 .sport-links{margin-top:6px}
 .sport-stories{margin-top:6px}
+/* ---------- Sport shortcut tap targets ---------- */
+.sport-links .link{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px}
+/* ---------- Link group kickers ---------- */
+.nav-groups{max-width:54em;margin-top:clamp(28px,4vw,40px)}
+.nav-groups .now-links{margin-top:0;max-width:none}
+.nav-kicker{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:16px 0 0}
+.nav-groups .nav-all{margin-bottom:2px}
+/* ---------- Photo credit ---------- */
+.photo-credit{position:absolute;right:12px;bottom:10px;z-index:2;font-family:var(--sans);font-size:11px;font-weight:400;letter-spacing:.08em;color:rgba(245,242,236,.78);padding:3px 7px;background:rgba(10,10,10,.62)}
+/* ---------- Shared footer ---------- */
+.foot a:hover,.foot a:focus-visible{color:var(--gold)}
+.foot a:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+
+/* ---------- Section 4: Rich Diskin Network footer switcher (drop-in CSS; font-family set to the page's existing font, no Inter) ---------- */
+.rdn-switcher {
+  --rdn-bg: #0A0A0A;
+  --rdn-border: rgba(212, 182, 122, 0.24);
+  --rdn-label: #D4B67A;
+  --rdn-ink: #E8E4DC;
+  --rdn-muted: #B7B1A6;
+  --rdn-accent: #D4B67A;
+  background: var(--rdn-bg);
+  border-top: 1px solid var(--rdn-border);
+  padding: 20px 16px 24px;
+  font-family: inherit;
+}
+.rdn-switcher--light {
+  --rdn-bg: #F6F5F1;
+  --rdn-border: rgba(17, 17, 17, 0.14);
+  --rdn-label: #5A5347;
+  --rdn-ink: #1A1A1A;
+  --rdn-muted: #4A4640;
+  --rdn-accent: #8B1E1E;
+}
+.rdn-switcher__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rdn-switcher__label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rdn-label);
+}
+.rdn-switcher__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+}
+.rdn-switcher__list a,
+.rdn-switcher__credit a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--rdn-ink);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.rdn-switcher__list a:hover,
+.rdn-switcher__list a:focus-visible,
+.rdn-switcher__credit a:hover,
+.rdn-switcher__credit a:focus-visible {
+  color: var(--rdn-accent);
+  border-bottom-color: var(--rdn-accent);
+  outline: none;
+}
+.rdn-switcher__list a:focus-visible,
+.rdn-switcher__credit a:focus-visible {
+  outline: 2px solid var(--rdn-accent);
+  outline-offset: 2px;
+}
+.rdn-switcher__list a[aria-current="page"] {
+  color: var(--rdn-accent);
+  font-weight: 700;
+  border-bottom-color: var(--rdn-accent);
+}
+.rdn-brand-mog { text-transform: none; }
+.rdn-switcher__credit {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--rdn-muted);
+}
+@media (min-width: 900px) {
+  .rdn-switcher__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .rdn-switcher__credit { margin: 0; white-space: nowrap; }
+}
 </style>
 <script data-goatcounter="https://richdiskin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -218,7 +320,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
 </div>
 
 <header class="hero">
-  <div class="hero-bg" aria-hidden="true"><img src="/assets/college-gameday.jpg" alt="" width="1280" height="720" fetchpriority="high"></div>
+  <div class="hero-bg" aria-hidden="true"><img src="/assets/college-gameday.jpg" alt="" width="1280" height="720" fetchpriority="high"><span class="photo-credit">Photo: Rich Diskin</span></div>
   <div class="hero-inner">
     <div class="hero-copy">
       <p class="role">Rich Diskin · Miami Beach, FL</p>
@@ -229,16 +331,27 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
       <div class="actions">
         <a class="btn solid" href="https://www.thecoverwindow.com/" target="_blank" rel="noopener">Read The Cover Window <span class="arrow" aria-hidden="true"></span></a>
       </div>
-      <nav class="now-links" aria-label="The Cover Window, current games">
+      <div class="nav-groups">
+      <nav class="now-links nav-all" aria-label="The Cover Window, all games">
         <a class="link" href="https://stories.thecoverwindow.com/" target="_blank" rel="noopener"><span>The Cover Window: every college football and NFL game</span></a>
+      </nav>
+      <p class="nav-kicker">College football</p>
+      <nav class="now-links" aria-label="College football">
         <a class="link" id="cw-college-week" href="https://stories.thecoverwindow.com/college/2026/dec-26/" target="_blank" rel="noopener"><span>College football, Saturday Dec&nbsp;26,&nbsp;2026: games</span></a>
+      </nav>
+      <p class="nav-kicker">NFL</p>
+      <nav class="now-links" aria-label="NFL">
         <a class="link" id="cw-nfl-week" href="https://stories.thecoverwindow.com/nfl/2026/week-16/" target="_blank" rel="noopener"><span>NFL Week 16</span></a>
         <a class="link" href="https://stories.thecoverwindow.com/nfl/monday-morning-qb/2026-12-20/" target="_blank" rel="noopener"><span>Monday Morning Quarterback: NFL weekend review, Dec&nbsp;20,&nbsp;2026</span></a>
+      </nav>
+      <p class="nav-kicker">Bowls &amp; reviews</p>
+      <nav class="now-links" aria-label="Bowls and reviews">
         <a class="link" href="https://stories.thecoverwindow.com/college/monday-morning-qb/2026-12-19/" target="_blank" rel="noopener"><span>Weekend review, Dec 19</span></a>
         <a class="link" id="cw-featured-0" href="https://stories.thecoverwindow.com/college/2026/dec-26/illinois-fighting-illini-at-north-carolina-tar-heels/fanatic/" target="_blank" rel="noopener"><span>Duke&#x27;s Mayo Bowl: Illinois Fighting Illini and North Carolina Tar Heels Collide in Charlotte</span></a>
         <a class="link" id="cw-featured-1" href="https://stories.thecoverwindow.com/college/2026/dec-26/marshall-thundering-herd-at-central-michigan-chippewas/fanatic/" target="_blank" rel="noopener"><span>68 Ventures Bowl: Marshall Thundering Herd and Central Michigan Chippewas Square Off in Mobile</span></a>
         <a class="link" id="cw-featured-2" href="https://stories.thecoverwindow.com/college/2026/dec-26/minnesota-golden-gophers-at-ucf-knights/fanatic/" target="_blank" rel="noopener"><span>Cactus Bowl: Minnesota Golden Gophers and UCF Knights Close Saturday Night in Tempe</span></a>
       </nav>
+      <p class="nav-kicker">More sports</p>
       <nav class="now-links sport-links" aria-label="The Cover Window, more sports">
         <a class="link" href="https://stories.thecoverwindow.com/nba/" target="_blank" rel="noopener"><span>NBA</span></a>
         <a class="link" href="https://stories.thecoverwindow.com/college-basketball/" target="_blank" rel="noopener"><span>College Basketball</span></a>
@@ -246,6 +359,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
         <a class="link" href="https://stories.thecoverwindow.com/ufc/" target="_blank" rel="noopener"><span>UFC</span></a>
         <a class="link" href="https://stories.thecoverwindow.com/mlb/" target="_blank" rel="noopener"><span>Baseball</span></a>
       </nav>
+      </div>
       <nav class="now-links sport-stories" aria-label="More sports">
         <a class="link" href="https://stories.thecoverwindow.com/nba/phoenix-suns-at-dallas-mavericks-fanatic/" target="_blank" rel="noopener"><span>NBA: Cooper Flagg and Dallas Welcome Red-Hot Phoenix to American Airlines Center</span></a>
         <a class="link" href="https://stories.thecoverwindow.com/college-basketball/mcdaniel-green-terror-at-george-mason-patriots-fanatic/" target="_blank" rel="noopener"><span>College Basketball: Unbeaten at Home, George Mason Looks to Rebound Against McDaniel on Sunday</span></a>
@@ -387,7 +501,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 Rich Diskin</span><span class="dot" aria-hidden="true">·</span>
+    <a href="https://www.richdiskin.com/">Created by Rich Diskin</a><span class="dot" aria-hidden="true">·</span>
     <a href="/thecoverwindow/">The Cover Window</a><span class="dot" aria-hidden="true">·</span>
     <a href="/fnn/">FNN Fake News Network</a><span class="dot" aria-hidden="true">·</span>
     <a href="https://stories.fnnfakenewsnetwork.com/mogazine/" target="_blank" rel="noopener">The MOGazine</a><span class="dot" aria-hidden="true">·</span>
@@ -396,6 +510,20 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
     <a href="https://x.com/TheCoverWindow" target="_blank" rel="noopener">@TheCoverWindow on X</a>
   </div>
 </footer>
+<nav class="rdn-switcher rdn-switcher--dark" aria-label="Rich Diskin Network">
+  <div class="rdn-switcher__inner">
+    <span class="rdn-switcher__label">Rich Diskin Network</span>
+    <ul class="rdn-switcher__list">
+      <li><a href="https://www.thecoverwindow.com/" aria-current="page">The Cover Window</a></li>
+      <li><a href="https://www.fnnfakenewsnetwork.com/">FNN Fake News Network</a></li>
+      <li><a href="https://stories.fnnfakenewsnetwork.com/mogazine/"><span class="rdn-brand-mog">The MOGazine</span></a></li>
+      <li><a href="https://richdiskin.com/">RichDiskin.com</a></li>
+      <li><a href="https://richdiskin.com/faithfamilyfreedom">Faith Family Freedom</a></li>
+    </ul>
+    <p class="rdn-switcher__credit">Created by <a href="https://richdiskin.com/">Rich Diskin</a></p>
+  </div>
+</nav>
+
 
 <script src="/assets/cover-window-current.js"></script>
 <script>

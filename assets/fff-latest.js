@@ -44,7 +44,9 @@
     var u;
     try { u = new URL(String(src || "")); } catch (e) { return ""; }
     if (u.protocol !== "https:" || u.hostname !== ART_HOST || u.port || u.username || u.password || u.search || u.hash) return "";
-    return ART_PATH.test(u.pathname) ? u.href : "";
+    if (!ART_PATH.test(u.pathname)) return "";
+    // Serve FNN art from richdiskin.com itself (mirrored under /assets/fff/).
+    return "/assets/fff/" + u.pathname.split("/").pop();
   }
   function slugOf(url) { var m = /\/story\/([a-z0-9-]+)\/?$/.exec(url || ""); return m ? m[1] : ""; }
 
@@ -140,8 +142,9 @@
     for (var i = 0; i < arts.length; i++) {
       var a = arts[i], href = safeStoryUrl(a.getAttribute("data-story")), img = a.querySelector("img"), cr = a.querySelector(".fff-credit");
       if (!href || !img) continue;
-      var src = img.getAttribute("src");
+      var src = img.getAttribute("src") || "";
       var abs = src ? new URL(src, doc.baseURI || "https://www.richdiskin.com/").href : "";
+      if (/^https:\/\/richdiskin\.github\.io\//.test(abs)) abs = safeArtUrl(abs);
       if (abs) map[href] = { src: abs, alt: img.getAttribute("alt") || "", credit: text(cr && cr.textContent), w: img.getAttribute("width"), h: img.getAttribute("height") };
     }
     return map;
@@ -186,6 +189,7 @@
       img.setAttribute("width", art.w || (isLead ? "1600" : "1200")); img.setAttribute("height", art.h || (isLead ? "900" : "800"));
       if (!isLead) img.setAttribute("loading", "lazy");
       ia.appendChild(img); article.appendChild(ia);
+      if (isLead) article.appendChild(el(doc, "p", "fff-credit fff-lead-credit", "Photo: Diskin family archive"));
     }
     var body = el(doc, "div", isLead ? "fff-lead-body" : "fff-card-body");
     if (it.kicker) body.appendChild(el(doc, "p", "fff-kicker", it.kicker));
@@ -196,7 +200,8 @@
     }
     var h3 = doc.createElement("h3"), ha = link(doc, it.href); ha.textContent = it.hed; h3.appendChild(ha); body.appendChild(h3);
     if (it.dek) body.appendChild(el(doc, "p", "fff-deck", it.dek));
-    if (art && art.credit) body.appendChild(el(doc, "p", "fff-credit", art.credit));
+    // The lead already shows its credit directly under the photo.
+    if (art && art.credit && !(isLead && art.credit === "Photo: Diskin family archive")) body.appendChild(el(doc, "p", "fff-credit", art.credit));
     var go = link(doc, it.href, "fff-go"); go.appendChild(doc.createTextNode("Read with gratitude "));
     var arrow = el(doc, "span", null, "\u2192"); arrow.setAttribute("aria-hidden", "true"); go.appendChild(arrow);
     body.appendChild(go);

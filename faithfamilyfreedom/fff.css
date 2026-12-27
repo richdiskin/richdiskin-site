@@ -72,6 +72,7 @@ section.fnn-fff .fff-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!impo
 }
 
 html,body{margin:0;padding:0;background:#141b2e;color:#f4efe4}
+body{font-family:"EB Garamond", Georgia, serif}
 section.fnn-fff{min-height:100vh}
 section.fnn-fff *{margin:0;padding:0}
 section.fnn-fff a{color:inherit;text-decoration:none}
@@ -89,3 +90,96 @@ section.fnn-fff .fff-sitefoot a:hover,section.fnn-fff .fff-sitefoot a:focus-visi
 section.fnn-fff .fff-sitefoot .dot{color:var(--fff-gold)}
 .fff-credit{margin:0!important;font-size:.875rem!important;line-height:1.5!important;color:var(--fff-muted)!important}
 .fff-lead h3,.fff-card h3,.fff-deck{min-width:0!important;overflow-wrap:anywhere!important}
+
+section.fnn-fff .fff-lead-credit{margin:.5rem 0 0!important;padding:0 1.25rem!important;font-size:.8125rem!important;letter-spacing:.02em!important;text-align:right!important;color:var(--fff-muted)!important}
+section.fnn-fff .fff-sitefoot a:focus-visible{outline:1px solid var(--fff-gold)!important;outline-offset:3px!important}
+
+/* ---------- Section 4: Rich Diskin Network footer switcher (drop-in CSS; font-family set to the page's existing font, no Inter) ---------- */
+.rdn-switcher {
+  --rdn-bg: #0A0A0A;
+  --rdn-border: rgba(212, 182, 122, 0.24);
+  --rdn-label: #D4B67A;
+  --rdn-ink: #E8E4DC;
+  --rdn-muted: #B7B1A6;
+  --rdn-accent: #D4B67A;
+  background: var(--rdn-bg);
+  border-top: 1px solid var(--rdn-border);
+  padding: 20px 16px 24px;
+  font-family: inherit;
+}
+.rdn-switcher--light {
+  --rdn-bg: #F6F5F1;
+  --rdn-border: rgba(17, 17, 17, 0.14);
+  --rdn-label: #5A5347;
+  --rdn-ink: #1A1A1A;
+  --rdn-muted: #4A4640;
+  --rdn-accent: #8B1E1E;
+}
+.rdn-switcher__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rdn-switcher__label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rdn-label);
+}
+.rdn-switcher__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+}
+.rdn-switcher__list a,
+.rdn-switcher__credit a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--rdn-ink);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.rdn-switcher__list a:hover,
+.rdn-switcher__list a:focus-visible,
+.rdn-switcher__credit a:hover,
+.rdn-switcher__credit a:focus-visible {
+  color: var(--rdn-accent);
+  border-bottom-color: var(--rdn-accent);
+  outline: none;
+}
+.rdn-switcher__list a:focus-visible,
+.rdn-switcher__credit a:focus-visible {
+  outline: 2px solid var(--rdn-accent);
+  outline-offset: 2px;
+}
+.rdn-switcher__list a[aria-current="page"] {
+  color: var(--rdn-accent);
+  font-weight: 700;
+  border-bottom-color: var(--rdn-accent);
+}
+.rdn-brand-mog { text-transform: none; }
+.rdn-switcher__credit {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--rdn-muted);
+}
+@media (min-width: 900px) {
+  .rdn-switcher__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .rdn-switcher__credit { margin: 0; white-space: nowrap; }
+}
