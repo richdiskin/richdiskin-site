@@ -287,6 +287,35 @@ footer{border-top:1px solid var(--line);padding:clamp(48px,6vw,72px) 0 calc(36px
   }
   .rdn-switcher__credit { margin: 0; white-space: nowrap; }
 }
+
+/* ---------- Full-bleed twilight US Capitol photo hero (replaces boxed fnn-share.png hero) ---------- */
+.hero-photo{position:relative;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;justify-content:flex-end;
+  min-height:calc(100vh - 77px);min-height:calc(100svh - 77px);padding:72px 0 56px}
+.hero-photo::before{display:none}
+.hero-photo .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 32%;
+  filter:contrast(1.06) saturate(.95) brightness(.9)}
+.hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.72) 0%,rgba(10,10,10,.42) 22%,rgba(10,10,10,.84) 44%,rgba(10,10,10,.90) 60%,rgba(10,10,10,.97) 96%,#0A0A0A 100%)}
+.hero-photo .hero-inner{position:relative;z-index:2;padding:0;width:100%}
+.hero-photo-copy{display:flex;flex-direction:column;align-items:flex-start;gap:20px;max-width:760px}
+.hero-kicker{display:inline-flex;align-items:center;gap:12px;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.kicker-rule{width:32px;height:1px;background:var(--gold);flex:none}
+.hero-title{font-family:var(--serif);font-weight:500;font-size:clamp(44px,11vw,78px);line-height:1.02;letter-spacing:-.015em;color:var(--ink);max-width:720px;text-shadow:0 2px 24px rgba(0,0,0,.45);text-wrap:balance}
+.hero-deck{font-family:var(--sans);font-size:16px;line-height:1.6;font-weight:400;color:rgba(245,242,236,.92);max-width:540px}
+.hero-photo-actions{margin-top:8px;width:100%}
+.hero-photo .btn{min-height:52px;border-radius:3px}
+.hero-photo .btn.solid{background:var(--gold);color:#0A0A0A;border-color:var(--gold)}
+.hero-photo .btn.solid:hover,.hero-photo .btn.solid:focus-visible{background:transparent;color:var(--gold)}
+.hero-ghost{border-color:rgba(245,242,236,.4);color:var(--ink);background:rgba(10,10,10,.42)}
+.hero-ghost:hover,.hero-ghost:focus-visible{background:var(--ink);color:#0A0A0A;border-color:var(--ink)}
+@media (min-width:900px){.hero-scrim{background:linear-gradient(90deg,rgba(10,10,10,.86) 0%,rgba(10,10,10,.52) 48%,rgba(10,10,10,.18) 100%),linear-gradient(180deg,rgba(10,10,10,.62) 0%,rgba(10,10,10,.15) 36%,rgba(10,10,10,.82) 80%,#0A0A0A 100%)}}
+.hero-photo-credit{position:relative;z-index:3;margin:28px var(--pad) 0;text-align:center;font-family:var(--sans);font-size:11px;font-weight:400;letter-spacing:.06em;color:rgba(245,242,236,.86)}
+@media (max-width:639.98px){.hero-photo-actions .btn{width:100%}}
+@media (min-width:900px){
+  .hero-photo{padding:96px 0 84px}
+  .hero-deck{font-size:18px}
+  .hero-photo-actions{width:auto}
+  .hero-photo-credit{position:absolute;right:var(--pad);bottom:24px;margin:0;text-align:right;font-size:12px}
+}
 </style>
 <script data-goatcounter="https://richdiskin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -298,29 +327,23 @@ footer{border-top:1px solid var(--line);padding:clamp(48px,6vw,72px) 0 calc(36px
   </div>
 </div>
 
-<header class="hero">
+<header class="hero hero-photo">
+  <img class="hero-bg" src="/assets/fnn-capitol-hero.jpg" alt="United States Capitol illuminated at twilight" width="1920" height="909" fetchpriority="high">
+  <div class="hero-scrim" aria-hidden="true"></div>
   <div class="hero-inner">
     <div class="wrap">
-      <div class="hero-copy">
-        <div class="mast">
-          <h1 class="sr-only">FNN Fake News Network</h1>
-          <figure class="mast-art">
-            <img src="/assets/fnn-share.png" alt="FNN Fake News Network masthead: FNN, Fake News Network, News so real, it must be fake." width="1200" height="630" fetchpriority="high">
-            <figcaption class="photo-credit">Artwork: FNN Fake News Network</figcaption>
-          </figure>
-        </div>
-        <div class="pitch">
-          <hr class="rule">
-          <p class="tagline">News so real, it must be fake.</p>
-          <p class="truth">Truth-seeking. God-loving. Spin-free.</p>
-          <p class="lede">First-principles, no-spin news. What they said, when they said it, what happened, and the receipt.</p>
-          <div class="actions">
-            <a class="btn solid" href="https://www.fnnfakenewsnetwork.com/" target="_blank" rel="noopener noreferrer">Read FNN Fake News Network <span class="arrow" aria-hidden="true"></span></a>
-          </div>
+      <div class="hero-photo-copy">
+        <p class="hero-kicker"><span class="kicker-rule" aria-hidden="true"></span>FNN Fake News Network</p>
+        <h1 class="hero-title">News so real, it must be fake.</h1>
+        <p class="hero-deck">First-principles, no-spin news. What they said, when they said it, what happened, and the receipt.</p>
+        <div class="actions hero-photo-actions">
+          <a class="btn solid" href="https://www.fnnfakenewsnetwork.com/" target="_blank" rel="noopener noreferrer">Read FNN Fake News Network <span class="arrow" aria-hidden="true"></span></a>
+          <a class="btn hero-ghost" href="https://stories.fnnfakenewsnetwork.com/mogazine/" target="_blank" rel="noopener noreferrer">Explore The MOGazine <span class="arrow" aria-hidden="true"></span></a>
         </div>
       </div>
     </div>
   </div>
+  <p class="hero-photo-credit">Photo: Martin Falbisoner / Wikimedia Commons (CC BY-SA 3.0)</p>
 </header>
 
 <main>
