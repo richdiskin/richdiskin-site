@@ -142,7 +142,7 @@
     justify-content: space-between;
     gap: 12px;
     min-height: 54px;
-    padding: 5px 0;
+    padding: 5px 20px;
   }
   .pb-home-link {
     display: inline-flex;
@@ -812,8 +812,9 @@
       grid-template-columns: 1fr;
     }
     .pb-header-inner { justify-content: space-between; }
-    .pb-ep-card { padding: 20px 18px; }
+    .pb-ep-card { padding: 18px 14px; }
     .pb-drills { padding: 18px; }
+    .pb-court-diagram { margin: 20px -10px 0; padding: 12px 6px 10px; }
   }
 </style>
 </head>
@@ -857,7 +858,7 @@
     </div>
   </section>
 
-  <main>
+  <main data-pagefind-body>
     <div class="pb-wrap">
       <section id="episode-1" aria-labelledby="ep1-heading">
         <p class="pb-section-label">Now Playing</p>
@@ -962,67 +963,62 @@
               <h3 class="pb-court-diagram-title">Inside a Pickleball Court</h3>
               <p class="pb-court-diagram-sub">Official USA Pickleball dimensions</p>
             </div>
-            <svg class="pb-court-svg" viewBox="0 0 760 350" role="img" aria-label="Labeled pickleball court diagram showing a 44 foot long by 20 foot wide court, a center net measuring 36 inches at the sidelines and 34 inches in the middle, two 7 foot shaded Kitchen Non-Volley Zones on either side of the net, and left and right service courts.">
+            <svg class="pb-court-svg" viewBox="0 0 600 340" role="img" aria-label="Labeled pickleball court diagram showing a 44 foot long by 20 foot wide court, a center net measuring 36 inches at the sidelines and 34 inches in the middle, two 7 foot shaded Kitchen Non-Volley Zones on either side of the net, and left and right service courts.">
               <title>Official Pickleball Court Diagram (20 ft × 44 ft)</title>
-              <!-- Outer court apron -->
-              <rect x="70" y="54" width="620" height="236" rx="12" fill="#e5efe8" stroke="#c5dacb" stroke-width="1.5"/>
-
               <!-- 44 ft top dimension line -->
-              <line x1="100" y1="30" x2="660" y2="30" stroke="#18603c" stroke-width="1.8"/>
-              <line x1="100" y1="22" x2="100" y2="38" stroke="#18603c" stroke-width="1.8"/>
-              <line x1="660" y1="22" x2="660" y2="38" stroke="#18603c" stroke-width="1.8"/>
-              <rect x="332" y="16" width="96" height="26" rx="6" fill="#faf8f2"/>
-              <text x="380" y="34" text-anchor="middle" font-family="Jost, sans-serif" font-size="14" font-weight="700" fill="#11472c">44 ft long</text>
+              <line x1="56" y1="24" x2="584" y2="24" stroke="#18603c" stroke-width="2"/>
+              <line x1="56" y1="15" x2="56" y2="33" stroke="#18603c" stroke-width="2"/>
+              <line x1="584" y1="15" x2="584" y2="33" stroke="#18603c" stroke-width="2"/>
+              <rect x="256" y="7" width="128" height="32" rx="6" fill="#faf8f2"/>
+              <text x="320" y="31" text-anchor="middle" font-family="Jost, sans-serif" font-size="22" font-weight="700" fill="#11472c">44 ft long</text>
 
               <!-- 20 ft left dimension line -->
-              <line x1="42" y1="78" x2="42" y2="266" stroke="#18603c" stroke-width="1.8"/>
-              <line x1="34" y1="78" x2="50" y2="78" stroke="#18603c" stroke-width="1.8"/>
-              <line x1="34" y1="266" x2="50" y2="266" stroke="#18603c" stroke-width="1.8"/>
-              <text x="26" y="172" text-anchor="middle" font-family="Jost, sans-serif" font-size="13.5" font-weight="700" fill="#11472c" transform="rotate(-90 26 172)">20 ft wide</text>
+              <line x1="38" y1="54" x2="38" y2="294" stroke="#18603c" stroke-width="2"/>
+              <line x1="30" y1="54" x2="46" y2="54" stroke="#18603c" stroke-width="2"/>
+              <line x1="30" y1="294" x2="46" y2="294" stroke="#18603c" stroke-width="2"/>
+              <text x="23" y="174" text-anchor="middle" font-family="Jost, sans-serif" font-size="21" font-weight="700" fill="#11472c" transform="rotate(-90 23 174)">20 ft wide</text>
 
-              <!-- Main court surface (560px = 44ft -> ~12.73px/ft; Kitchen 7ft = 89px each side of center x=380) -->
-              <rect x="100" y="78" width="560" height="188" fill="#1d6d44" stroke="#fefefd" stroke-width="3"/>
+              <!-- Main court surface: 528 x 240 = exact 44:20 (2.2:1) ratio; Kitchen 7ft = 84px each side of center x=320 -->
+              <rect x="56" y="54" width="528" height="240" fill="#1d6d44" stroke="#fefefd" stroke-width="3"/>
 
               <!-- Shaded 7 ft Kitchen (Non-Volley Zone) on both sides of the net -->
-              <rect x="291" y="78" width="89" height="188" fill="#f3d26b" fill-opacity="0.92"/>
-              <rect x="380" y="78" width="89" height="188" fill="#f3d26b" fill-opacity="0.92"/>
+              <rect x="236" y="54" width="84" height="240" fill="#f3d26b" fill-opacity="0.94"/>
+              <rect x="320" y="54" width="84" height="240" fill="#f3d26b" fill-opacity="0.94"/>
 
-              <!-- Kitchen lines (Non-Volley Zone boundaries) -->
-              <line x1="291" y1="78" x2="291" y2="266" stroke="#fefefd" stroke-width="3"/>
-              <line x1="469" y1="78" x2="469" y2="266" stroke="#fefefd" stroke-width="3"/>
+              <!-- Kitchen boundary lines -->
+              <line x1="236" y1="54" x2="236" y2="294" stroke="#fefefd" stroke-width="3"/>
+              <line x1="404" y1="54" x2="404" y2="294" stroke="#fefefd" stroke-width="3"/>
 
               <!-- Centerlines dividing Left / Right Service Courts -->
-              <line x1="100" y1="172" x2="291" y2="172" stroke="#fefefd" stroke-width="2.5"/>
-              <line x1="469" y1="172" x2="660" y2="172" stroke="#fefefd" stroke-width="2.5"/>
+              <line x1="56" y1="174" x2="236" y2="174" stroke="#fefefd" stroke-width="2.5"/>
+              <line x1="404" y1="174" x2="584" y2="174" stroke="#fefefd" stroke-width="2.5"/>
 
               <!-- Dashed center net line -->
-              <line x1="380" y1="68" x2="380" y2="276" stroke="#16261d" stroke-width="4" stroke-dasharray="8 6"/>
-              <circle cx="380" cy="68" r="4.5" fill="#16261d"/>
-              <circle cx="380" cy="276" r="4.5" fill="#16261d"/>
+              <line x1="320" y1="46" x2="320" y2="302" stroke="#16261d" stroke-width="4.5" stroke-dasharray="9 6"/>
+              <circle cx="320" cy="46" r="5" fill="#16261d"/>
+              <circle cx="320" cy="302" r="5" fill="#16261d"/>
 
               <!-- Service court labels -->
-              <text x="195" y="121" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="600" fill="#fefefd">Left Service</text>
-              <text x="195" y="139" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="600" fill="#fefefd">Court</text>
-              <text x="195" y="216" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="600" fill="#fefefd">Right Service</text>
-              <text x="195" y="234" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="600" fill="#fefefd">Court</text>
+              <text x="146" y="105" text-anchor="middle" font-family="Jost, sans-serif" font-size="21" font-weight="600" fill="#fefefd">Left Service</text>
+              <text x="146" y="137" text-anchor="middle" font-family="Jost, sans-serif" font-size="21" font-weight="600" fill="#fefefd">Court</text>
+              <text x="146" y="224" text-anchor="middle" font-family="Jost, sans-serif" font-size="21" font-weight="600" fill="#fefefd">Right Service</text>
+              <text x="146" y="256" text-anchor="middle" font-family="Jost, sans-serif" font-size="21" font-weight="600" fill="#fefefd">Court</text>
 
-              <text x="565" y="121" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="600" fill="#fefefd">Right Service</text>
-              <text x="565" y="139" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="600" fill="#fefefd">Court</text>
-              <text x="565" y="216" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="600" fill="#fefefd">Left Service</text>
-              <text x="565" y="234" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="600" fill="#fefefd">Court</text>
+              <text x="494" y="105" text-anchor="middle" font-family="Jost, sans-serif" font-size="21" font-weight="600" fill="#fefefd">Right Service</text>
+              <text x="494" y="137" text-anchor="middle" font-family="Jost, sans-serif" font-size="21" font-weight="600" fill="#fefefd">Court</text>
+              <text x="494" y="224" text-anchor="middle" font-family="Jost, sans-serif" font-size="21" font-weight="600" fill="#fefefd">Left Service</text>
+              <text x="494" y="256" text-anchor="middle" font-family="Jost, sans-serif" font-size="21" font-weight="600" fill="#fefefd">Court</text>
 
               <!-- Kitchen labels -->
-              <text x="335" y="160" text-anchor="middle" font-family="Jost, sans-serif" font-size="13.5" font-weight="700" fill="#5c3f00">7 ft</text>
-              <text x="335" y="178" text-anchor="middle" font-family="Jost, sans-serif" font-size="12.5" font-weight="700" fill="#5c3f00">Kitchen</text>
-              <text x="335" y="195" text-anchor="middle" font-family="Jost, sans-serif" font-size="10.5" font-weight="600" fill="#5c3f00">(Non-Volley)</text>
+              <text x="278" y="163" text-anchor="middle" font-family="Jost, sans-serif" font-size="21" font-weight="700" fill="#5c3f00">7 ft</text>
+              <text x="278" y="196" text-anchor="middle" font-family="Jost, sans-serif" font-size="20" font-weight="700" fill="#5c3f00">Kitchen</text>
 
-              <text x="425" y="160" text-anchor="middle" font-family="Jost, sans-serif" font-size="13.5" font-weight="700" fill="#5c3f00">7 ft</text>
-              <text x="425" y="178" text-anchor="middle" font-family="Jost, sans-serif" font-size="12.5" font-weight="700" fill="#5c3f00">Kitchen</text>
-              <text x="425" y="195" text-anchor="middle" font-family="Jost, sans-serif" font-size="10.5" font-weight="600" fill="#5c3f00">(Non-Volley)</text>
+              <text x="362" y="163" text-anchor="middle" font-family="Jost, sans-serif" font-size="21" font-weight="700" fill="#5c3f00">7 ft</text>
+              <text x="362" y="196" text-anchor="middle" font-family="Jost, sans-serif" font-size="20" font-weight="700" fill="#5c3f00">Kitchen</text>
 
               <!-- Net label pill below court -->
-              <rect x="220" y="302" width="320" height="32" rx="16" fill="#eaf4ee" stroke="#cfe3d6" stroke-width="1.5"/>
-              <text x="380" y="323" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="700" fill="#11472c">Net: 36 in at sides / 34 in in middle</text>
+              <rect x="112" y="306" width="416" height="32" rx="16" fill="#eaf4ee" stroke="#cfe3d6" stroke-width="1.5"/>
+              <text x="320" y="329" text-anchor="middle" font-family="Jost, sans-serif" font-size="20" font-weight="700" fill="#11472c">Net: 36 in sides · 34 in middle</text>
             </svg>
           </div>
 
