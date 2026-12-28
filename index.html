@@ -155,12 +155,16 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
 .media-mark .mark-name{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(76px,8vw,108px);line-height:.84;letter-spacing:-.03em;color:#fff}
 .media-mark .mark-sub{display:block;margin-top:10px;font-size:11px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
 @media (min-width:860px){
-  .card-fnn,.card-fff{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
-  .card-fnn .media,.card-fff .media{aspect-ratio:auto;min-height:340px;height:100%;border-bottom:0;border-right:1px solid var(--line)}
+  .card-fnn,.card-fff,.card-pickleball{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+  .card-fnn .media,.card-fff .media,.card-pickleball .media{aspect-ratio:auto;min-height:340px;height:100%;border-bottom:0;border-right:1px solid var(--line)}
   .card-fnn .mark-copy{padding:0 36px 40px}
-  .card-fnn .body,.card-fff .body{justify-content:center}
+  .card-fnn .body,.card-fff .body,.card-pickleball .body{justify-content:center}
 }
 
+.card-pickleball .media-pb{background:radial-gradient(circle at 82% 20%,rgba(232,193,90,.24),transparent 42%),linear-gradient(135deg,#0f3d26 0%,#175937 55%,#0e2d1d 100%);display:flex;align-items:center;justify-content:center;padding:28px}
+.card-pickleball .media-pb svg{width:100%;max-width:460px;height:auto;display:block}
+.pb-home-meta{margin-top:14px;font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.pb-home-cta{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 /* ---------- What's next band ---------- */
 .next{position:relative;min-height:clamp(520px,62vw,760px);display:flex;align-items:center;overflow:hidden;border-top:1px solid var(--line);background:#000}
 .next-bg{position:absolute;inset:0;pointer-events:none}
@@ -209,7 +213,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area
 .site-head.scrolled{background:#090A0D;border-bottom-color:var(--line)}
 .site-head .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
 .site-head .brand{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:44px;min-width:44px;font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:-.01em;line-height:1;color:var(--ink)}
-.site-head .nav-desktop{display:none;align-items:center;gap:clamp(16px,2vw,30px)}
+.site-head .nav-desktop{display:none;align-items:center;gap:clamp(14px,1.5vw,24px)}
 .site-head .nav-desktop a,.site-head .nav-panel a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--sans);font-size:14px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);transition:color .3s ease}
 .site-head .nav-desktop a:hover,.site-head .nav-panel a:hover,.site-head .brand:hover{color:var(--gold)}
 .site-head a:focus-visible,.site-head .menu-btn:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
@@ -380,6 +384,7 @@ h1,h2,h3,.name{color:#F7F4EE}
       <a href="/fnn/">FNN Fake News Network</a>
       <a href="https://stories.fnnfakenewsnetwork.com/mogazine/" target="_blank" rel="noopener">The MOGazine</a>
       <a href="/faithfamilyfreedom/">Faith Family Freedom</a>
+      <a href="/pickleball/">Pickleball</a>
       <a href="/webdevelopment/">Web Development</a>
     </nav>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" data-site-menu>
@@ -393,6 +398,7 @@ h1,h2,h3,.name{color:#F7F4EE}
       <a href="/fnn/">FNN Fake News Network</a>
       <a href="https://stories.fnnfakenewsnetwork.com/mogazine/" target="_blank" rel="noopener">The MOGazine</a>
       <a href="/faithfamilyfreedom/">Faith Family Freedom</a>
+      <a href="/pickleball/">Pickleball</a>
       <a href="/webdevelopment/">Web Development</a>
     </nav>
   </div>
@@ -468,6 +474,40 @@ h1,h2,h3,.name{color:#F7F4EE}
           <div class="body">
             <h3>Faith Family&nbsp;Freedom</h3>
             <p>Stories offered for the glory of God.</p>
+            <span class="card-arrow" aria-hidden="true"><span class="arrow"></span></span>
+          </div>
+        </a>
+        <a class="card card-pickleball" href="/pickleball/">
+          <div class="media media-pb">
+            <svg viewBox="0 0 460 250" role="img" aria-label="Kids' Pickleball Podcast court artwork showing a green pickleball court with a golden Kitchen zone and center net">
+              <rect x="24" y="28" width="412" height="188" rx="6" fill="#18603c" stroke="#f7f4ee" stroke-width="3"/>
+              <rect x="164" y="28" width="66" height="188" fill="#e8c15a" fill-opacity="0.9"/>
+              <rect x="230" y="28" width="66" height="188" fill="#e8c15a" fill-opacity="0.9"/>
+              <line x1="164" y1="28" x2="164" y2="216" stroke="#f7f4ee" stroke-width="2.5"/>
+              <line x1="296" y1="28" x2="296" y2="216" stroke="#f7f4ee" stroke-width="2.5"/>
+              <line x1="24" y1="122" x2="164" y2="122" stroke="#f7f4ee" stroke-width="2"/>
+              <line x1="296" y1="122" x2="436" y2="122" stroke="#f7f4ee" stroke-width="2"/>
+              <line x1="230" y1="18" x2="230" y2="226" stroke="#090a0d" stroke-width="4" stroke-dasharray="8 6"/>
+              <circle cx="230" cy="18" r="4.5" fill="#f7f4ee"/>
+              <circle cx="230" cy="226" r="4.5" fill="#f7f4ee"/>
+              <circle cx="352" cy="76" r="18" fill="#f5cd47" stroke="#0f3d26" stroke-width="2"/>
+              <circle cx="352" cy="66" r="2" fill="#0f3d26"/>
+              <circle cx="361" cy="71" r="2" fill="#0f3d26"/>
+              <circle cx="361" cy="81" r="2" fill="#0f3d26"/>
+              <circle cx="352" cy="86" r="2" fill="#0f3d26"/>
+              <circle cx="343" cy="81" r="2" fill="#0f3d26"/>
+              <circle cx="343" cy="71" r="2" fill="#0f3d26"/>
+              <circle cx="352" cy="76" r="2" fill="#0f3d26"/>
+              <text x="197" y="127" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="700" fill="#3a2800">KITCHEN</text>
+              <text x="263" y="127" text-anchor="middle" font-family="Jost, sans-serif" font-size="13" font-weight="700" fill="#3a2800">KITCHEN</text>
+            </svg>
+            <span class="tag">Ages 4–10 · All 5 Episodes Live</span>
+          </div>
+          <div class="body">
+            <h3>Kids' Pickleball Podcast</h3>
+            <p>Fun, 100% family-friendly 3-to-5-minute pickleball lessons for ages 4–10 with Coach K Russ (Kristin) and Coach D Boss (Dylan).</p>
+            <p class="pb-home-meta">All 5 Episodes Live · Free Audio</p>
+            <span class="pb-home-cta">Listen to All 5 Episodes</span>
             <span class="card-arrow" aria-hidden="true"><span class="arrow"></span></span>
           </div>
         </a>
