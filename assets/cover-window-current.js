@@ -111,6 +111,23 @@
     return STORIES + "/college/" + day.slice(0, 4) + "/" + MONTHS[parseInt(day.slice(5, 7), 10) - 1] + "-" + day.slice(8, 10);
   }
 
+
+  // Reader-facing labels use full school names. Feed matchups use short forms such as "BYU" or "LSU".
+  // UCF, UCLA and Ole Miss stay as written.
+  var SCHOOL_NAMES = {
+    BYU: "Brigham Young", LSU: "Louisiana State", SMU: "Southern Methodist", USC: "Southern California",
+    UNC: "North Carolina", UVA: "Virginia", Pitt: "Pittsburgh", CMU: "Central Michigan",
+    JMU: "James Madison", NDSU: "North Dakota State", TCU: "Texas Christian", UTSA: "Texas-San Antonio",
+    UTEP: "Texas-El Paso", UNLV: "Nevada-Las Vegas", UAB: "Alabama-Birmingham", FIU: "Florida International",
+    FAU: "Florida Atlantic", NIU: "Northern Illinois", WMU: "Western Michigan", EMU: "Eastern Michigan",
+    BGSU: "Bowling Green", UMass: "Massachusetts", UConn: "Connecticut"
+  };
+  function expandSchoolNames(label) {
+    return String(label || "").replace(/\b[A-Za-z]+\b/g, function (w) {
+      return Object.prototype.hasOwnProperty.call(SCHOOL_NAMES, w) ? SCHOOL_NAMES[w] : w;
+    });
+  }
+
   function setLink(a, href, text) {
     if (!a) return;
     if (href) a.setAttribute("href", href);
@@ -127,7 +144,7 @@
         if (!href && has(u)) href = u;
       });
       if (!href) return;
-      var label = (g.display && g.display.fanatic_headline) || (g.matchup ? g.matchup + ", Fanatic" : "");
+      var label = (g.display && g.display.fanatic_headline) || (g.matchup ? expandSchoolNames(g.matchup) + ", Fanatic" : "");
       withFan.push({ href: href, text: label, kickoff_utc: g.kickoff_utc || "" });
     });
     // Last 3 by kickoff (the later games on the week), then show those in kickoff order.
@@ -274,14 +291,21 @@
   // Only rewritten when it points at a different college slate page and the right page is published.
   function syncNextLink(data, list, day, has) {
     var a = document.getElementById("cw-college-next");
-    if (!a || !day || isSaturdayDay(day)) return;
+    if (!a || !day) return;
+    var slateHref = /^https:\/\/stories\.thecoverwindow\.com\/college\/\d{4}\/[a-z]{3}-\d{2}\/?$/;
     var next = nextSlateDay(data, list, has, day);
-    if (!next) return;
+    // No published slate follows the current one (last bowl day, or a regular-season Saturday):
+    // hide the secondary link so a past slate is never shown beside the current one.
+    if (!next) {
+      if (slateHref.test(a.getAttribute("href") || "")) a.hidden = true;
+      return;
+    }
     var folder = collegeFolder(next);
     if (!folder || !published(folder, has)) return;
+    a.hidden = false;
     var cur = (a.getAttribute("href") || "").replace(/\/?$/, "/");
     if (cur === folder + "/") return;
-    if (!/^https:\/\/stories\.thecoverwindow\.com\/college\/\d{4}\/[a-z]{3}-\d{2}\/?$/.test(a.getAttribute("href") || "")) return;
+    if (!slateHref.test(a.getAttribute("href") || "")) return;
     setLink(a, folder + "/", "College football, " + dayLabel(next) + ", " + next.slice(0, 4) + ": games");
   }
 
@@ -416,6 +440,20 @@
       if (r.gam) box.appendChild(makeLink(r.gam, "Gambler story (21+)"));
     });
   }
+  // The page script writes feed matchups (and "matchup, Fanatic" featured labels) straight into the page,
+  // so normalize those labels too, not only the rows this script builds.
+  function normalizeRenderedLabels() {
+    var nodes = [].slice.call(document.querySelectorAll("#cfb-rows a.matchup, #cw-featured-0 span, #cw-featured-1 span, #cw-featured-2 span"));
+    ["cw-featured-0", "cw-featured-1", "cw-featured-2"].forEach(function (id) {
+      var a = document.getElementById(id);
+      if (a && !a.querySelector("span")) nodes.push(a);
+    });
+    nodes.forEach(function (n) {
+      var before = n.textContent, after = expandSchoolNames(before);
+      if (after !== before) n.textContent = after;
+    });
+  }
+
   // Featured links: keep curated ones that belong to the chosen slate day. Replace or refill any that point
   // at another day (or were hidden because the old slug lookup missed spelled-out names like SMU/BYU).
   function refreshFeatured(data, list, day, locs, has) {
@@ -446,7 +484,7 @@
       var r = resolveGame(g, day, collegeFolder(saturday(data)), locs);
       if (!r.fan || kept.indexOf(r.fan) >= 0) return;
       if (pool.some(function (x) { return x.href === r.fan; })) return;
-      pool.push({ href: r.fan, text: (g.display && g.display.fanatic_headline) || (g.matchup + ", Fanatic"), kickoff_utc: g.kickoff_utc || "" });
+      pool.push({ href: r.fan, text: (g.display && g.display.fanatic_headline) || (expandSchoolNames(g.matchup) + ", Fanatic"), kickoff_utc: g.kickoff_utc || "" });
     });
     // Prefer later kickoffs, same as the original featured rule, then show in kickoff order.
     pool.sort(byKickoff);
@@ -471,7 +509,7 @@
     li.className = "row";
     var m = document.createElement("a");
     m.className = "matchup"; m.target = "_blank"; m.rel = "noopener";
-    m.href = r.main; m.textContent = staticMatchupLabel(g, r) || g.matchup;
+    m.href = r.main; m.textContent = expandSchoolNames(staticMatchupLabel(g, r) || g.matchup);
     main.appendChild(m);
     if (g.kickoff_et) {
       var meta = document.createElement("p");
@@ -548,10 +586,12 @@
       });
       if (bad) repairRowsInPlace(ul, list, day, satFolder, locs);
       refreshFeatured(data, list, day, locs, has);
+      normalizeRenderedLabels();
       return;
     }
     var resolved = wanted.map(function (g) { return { g: g, r: resolveGame(g, day, satFolder, locs) }; });
     refreshFeatured(data, list, day, locs, has);
+    normalizeRenderedLabels();
     if (!isSaturdayDay(day) && !rowsAreWrong(ul, resolved)) return;
     var missing = resolved.filter(function (x) { return !x.r.fan && !x.r.gam; }).length;
     // If the feed/sitemap cannot give direct links and the static rows are for this slate and have them, restore static.
@@ -566,6 +606,7 @@
     if (missing === resolved.length && rowSnapshot && ul.innerHTML === rowSnapshot.html) return;
     ul.innerHTML = "";
     resolved.forEach(function (x) { ul.appendChild(makeRow(x.g, x.r)); });
+    normalizeRenderedLabels();
     removeShowAll(ul);
     if (ul.children.length > 8) {
       var kids = ul.children;
